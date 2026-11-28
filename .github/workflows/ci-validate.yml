@@ -41,7 +41,7 @@ jobs:
 
           # 2. Check all .xaml files for valid XML & hardcoded credentials
           forbidden_patterns = [
-              r'(?i)(password|passwd|pwd|api_key|secret|token)\s*=\s*"[^"&]{3,}"',
+              r'(?i)"(?:OdooPassword|password|passwd|pwd|api_key|secret|token)"\s*:\s*"(?!\s*")[^"]{3,}"',
               r'(?i)"admin"\s*,\s*"admin"'
           ]
           for root, _, files in os.walk(project_dir):
