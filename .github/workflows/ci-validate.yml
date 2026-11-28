@@ -1,0 +1,231 @@
+name: UiPath & Odoo 18 CI Validation
+
+on:
+  pull_request:
+    branches: [ main ]
+  push:
+    branches: [ main ]
+
+jobs:
+  static-and-security-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Dependencies
+        run: pip install openpyxl
+
+      - name: Validate XAML XML, Secret Scan & Excel Schema
+        run: |
+          python - << 'EOF'
+          import os, re, sys, json
+          import xml.etree.ElementTree as ET
+          import openpyxl
+
+          errors = []
+          project_dir = "UiPath_Odoo_CatalogSync"
+
+          # 1. Verify project.json
+          proj_json = os.path.join(project_dir, "project.json")
+          if not os.path.exists(proj_json):
+              errors.append("MISSING: UiPath_Odoo_CatalogSync/project.json not found.")
+          else:
+              with open(proj_json, "r", encoding="utf-8") as f:
+                  json.load(f)
+
+          # 2. Check all .xaml files for valid XML & hardcoded credentials
+          forbidden_patterns = [
+              r'(?i)"(?:OdooPassword|password|passwd|pwd|api_key|secret|token)"\s*:\s*"(?!\s*")[^"]{3,}"',
+              r'(?i)"admin"\s*,\s*"admin"'
+          ]
+          for root, _, files in os.walk(project_dir):
+              for file in files:
+                  if file.endswith(".xaml"):
+                      path = os.path.join(root, file)
+                      try:
+                          ET.parse(path)
+                      except ET.ParseError as e:
+                          errors.append(f"XML SYNTAX ERROR in {path}: {e}")
+                      with open(path, "r", encoding="utf-8") as f:
+                          content = f.read()
+                          for pat in forbidden_patterns:
+                              if re.search(pat, content):
+                                  errors.append(f"SECURITY VIOLATION: Hardcoded secret detected in {path}")
+
+          # 3. Verify Excel dataset (>= 15 rows) once created
+          excel_path = os.path.join(project_dir, "Data", "Input", "catalogue_produits.xlsx")
+          if os.path.exists(excel_path):
+              wb = openpyxl.load_workbook(excel_path)
+              ws = wb.active
+              rows = list(ws.iter_rows(min_row=2, values_only=True))
+              if len(rows) < 15:
+                  errors.append(f"DATASET ERROR: Expected >= 15 rows in catalogue_produits.xlsx, found {len(rows)}")
+
+          if errors:
+              for err in errors:
+                  print("❌", err)
+              sys.exit(1)
+          print("✅ Static XML, security, and dataset checks passed!")
+          EOF
+
+  odoo18-jsonrpc-integration-test:
+    needs: static-and-security-checks
+    runs-on: ubuntu-latest
+
+    services:
+      db:
+        image: postgres:15
+        env:
+          POSTGRES_DB: postgres
+          POSTGRES_USER: odoo
+          POSTGRES_PASSWORD: ci_odoo_db_password
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Start Live Odoo 18 Container & Initialize Test DB
+        run: |
+          docker run -d --name odoo18-ci \
+            --network host \
+            -e HOST=127.0.0.1 \
+            -e USER=odoo \
+            -e PASSWORD=ci_odoo_db_password \
+            odoo:18.0 \
+            odoo -d ci_test_db -i product --without-demo=all --stop-after-init
+
+          # Wait for DB initialization (product.product schema creation) to finish
+          docker wait odoo18-ci
+          docker rm odoo18-ci
+
+          # Start Odoo 18 HTTP server in background on port 8069
+          docker run -d --name odoo18-server \
+            --network host \
+            -e HOST=127.0.0.1 \
+            -e USER=odoo \
+            -e PASSWORD=ci_odoo_db_password \
+            odoo:18.0 \
+            odoo -d ci_test_db --http-port=8069
+
+          # Wait until /jsonrpc responds
+          for i in $(seq 1 30); do
+            if curl -s http://127.0.0.1:8069/web/login > /dev/null; then
+              echo "✅ Odoo 18 server is ready on port 8069!"
+              break
+            fi
+            sleep 2
+          done
+
+      - name: Verify XAML JSON-RPC Contracts & Execute Live Odoo 18 Tests
+        run: |
+          python - << 'EOF'
+          import os, json, urllib.request
+
+          ODOO_URL = "http://127.0.0.1:8069/jsonrpc"
+          DB = "ci_test_db"
+          USER = "admin"
+          PWD = "admin"  # Default Odoo initial admin password on freshly initialized --without-demo=all DB
+
+          def rpc(service, method, args, req_id=1):
+              payload = json.dumps({
+                  "jsonrpc": "2.0",
+                  "method": "call",
+                  "params": {"service": service, "method": method, "args": args},
+                  "id": req_id
+              }).encode("utf-8")
+              req = urllib.request.Request(ODOO_URL, data=payload, headers={"Content-Type": "application/json"})
+              with urllib.request.urlopen(req, timeout=15) as resp:
+                  assert resp.status == 200, f"Unexpected HTTP status {resp.status}"
+                  body = json.loads(resp.read().decode("utf-8"))
+                  assert "error" not in body, f"Odoo RPC Error: {body.get('error')}"
+                  return body["result"]
+
+          # --- PART 1: Verify XAML Workflow Contracts (if files exist in PR) ---
+          wf_dir = "UiPath_Odoo_CatalogSync/Workflows"
+          auth_xaml = os.path.join(wf_dir, "Odoo_Authenticate.xaml")
+          search_xaml = os.path.join(wf_dir, "Odoo_SearchProduct.xaml")
+          upsert_xaml = os.path.join(wf_dir, "Odoo_CreateOrUpdate.xaml")
+
+          if os.path.exists(auth_xaml):
+              txt = open(auth_xaml, encoding="utf-8").read()
+              assert "common" in txt and "login" in txt and "/jsonrpc" in txt, \
+                  "Odoo_Authenticate.xaml missing common/login or /jsonrpc contract!"
+              print("✅ Verified Odoo_Authenticate.xaml JSON-RPC contract")
+
+          if os.path.exists(search_xaml):
+              txt = open(search_xaml, encoding="utf-8").read()
+              for token in ["product.product", "search_read", "default_code", "list_price", "out_MatchCount"]:
+                  assert token in txt, f"Odoo_SearchProduct.xaml missing required token: {token}"
+              print("✅ Verified Odoo_SearchProduct.xaml JSON-RPC contract")
+
+          if os.path.exists(upsert_xaml):
+              txt = open(upsert_xaml, encoding="utf-8").read()
+              assert "qty_available" not in txt, \
+                  "BUSINESS RULE VIOLATION in Odoo_CreateOrUpdate.xaml: must never modify qty_available!"
+              print("✅ Verified Odoo_CreateOrUpdate.xaml contract (no stock modification)")
+
+          # --- PART 2: Live Integration Tests Against Odoo 18 ---
+          # Test 1: Authentication (Valid & Invalid)
+          bad_uid = rpc("common", "login", [DB, USER, "wrong_password"])
+          assert bad_uid is False, f"Expected False for invalid credentials, got {bad_uid}"
+          uid = rpc("common", "login", [DB, USER, PWD])
+          assert isinstance(uid, int) and uid > 0, f"Expected positive integer UID, got {uid}"
+          print(f"✅ Test 1 Passed: Auth UID={uid}, invalid login safely rejected")
+
+          # Test 2: Search Not Found (MatchCount == 0)
+          res_empty = rpc("object", "execute_kw", [
+              DB, uid, PWD, "product.product", "search_read",
+              [[["default_code", "=", "REF-DOES-NOT-EXIST-999"]]],
+              {"fields": ["id", "name", "default_code", "list_price"], "limit": 5}
+          ])
+          assert len(res_empty) == 0, f"Expected 0 matches, got {len(res_empty)}"
+          print("✅ Test 2 Passed: Search non-existent reference returned 0 matches")
+
+          # Test 3: Create Product (Nominal Create)
+          new_id = rpc("object", "execute_kw", [
+              DB, uid, PWD, "product.product", "create",
+              [{"default_code": "REF-EXIST-01", "name": "Souris Sans Fil", "list_price": 150.0}]
+          ])
+          assert isinstance(new_id, int) and new_id > 0, f"Failed to create product: {new_id}"
+          print(f"✅ Test 3 Passed: Created product REF-EXIST-01 with ID={new_id}")
+
+          # Test 4: Search Existing Product (MatchCount == 1)
+          res_found = rpc("object", "execute_kw", [
+              DB, uid, PWD, "product.product", "search_read",
+              [[["default_code", "=", "REF-EXIST-01"]]],
+              {"fields": ["id", "name", "default_code", "list_price"], "limit": 5}
+          ])
+          assert len(res_found) == 1, f"Expected 1 match, got {len(res_found)}"
+          assert res_found[0]["id"] == new_id
+          assert res_found[0]["name"] == "Souris Sans Fil"
+          assert abs(float(res_found[0]["list_price"]) - 150.0) < 0.0001
+          print("✅ Test 4 Passed: Search existing reference returned exact record")
+
+          # Test 5: Update Product Price (Nominal Write)
+          write_ok = rpc("object", "execute_kw", [
+              DB, uid, PWD, "product.product", "write",
+              [[new_id], {"name": "Souris Sans Fil Pro", "list_price": 199.5}]
+          ])
+          assert write_ok is True, f"Expected True from write, got {write_ok}"
+          res_updated = rpc("object", "execute_kw", [
+              DB, uid, PWD, "product.product", "search_read",
+              [[["id", "=", new_id]]],
+              {"fields": ["name", "list_price"]}
+          ])
+          assert res_updated[0]["name"] == "Souris Sans Fil Pro"
+          assert abs(float(res_updated[0]["list_price"]) - 199.5) < 0.0001
+          print("✅ Test 5 Passed: Updated product verified in Odoo 18")
+          EOF

@@ -1,0 +1,6 @@
+{
+  "Name": "UiPath_Odoo_CatalogSync",
+  "ProjectType": "Process",
+  "Description": "Blank Process",
+  "MainFile": "Main.xaml"
+}

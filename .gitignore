@@ -11,3 +11,12 @@ UiPath_Odoo_CatalogSync/entry-points.json
 
 # Local Odoo credentials
 /UiPath_Odoo_CatalogSync/Data/Config.json
+/UiPath_Odoo_CatalogSync/Data/Config.json.bak
+
+# Generated reports and execution logs
+/UiPath_Odoo_CatalogSync/Data/Output/execution_log.txt
+/UiPath_Odoo_CatalogSync/Data/Output/Resultats_Traitement.xlsx
+
+# Generated reporting test files
+/UiPath_Odoo_CatalogSync/Data/Output/test_reporting.xlsx
+/UiPath_Odoo_CatalogSync/Data/Output/test_reporting_log.txt
