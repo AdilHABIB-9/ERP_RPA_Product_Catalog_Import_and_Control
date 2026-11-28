@@ -1,0 +1,9 @@
+{
+  "OdooUrl": "http://localhost:8069",
+  "OdooDb": "",
+  "OdooUser": "",
+  "OdooPassword": "",
+  "InputPath": "Data\\Input\\catalogue_produits.xlsx",
+  "OutputPath": "Data\\Output\\Resultats_Traitement.xlsx",
+  "LogPath": "Data\\Output\\execution_log.txt"
+}

@@ -4,3 +4,6 @@ UiPath_Odoo_CatalogSync/.settings/Debug/settings-9e9290da.json
 UiPath_Odoo_CatalogSync/.settings/Release/settings-9e9290da.json
 UiPath_Odoo_CatalogSync/.tmh/config.json
 UiPath_Odoo_CatalogSync/entry-points.json
+UiPath_Odoo_CatalogSync/Data/Output/execution_log.txt
+UiPath_Odoo_CatalogSync/Data/Output/Resultats_Traitement.xlsx
+UiPath_Odoo_CatalogSync/Data/Config.json

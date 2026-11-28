@@ -4,7 +4,8 @@
   "description": "Blank Process",
   "main": "Main.xaml",
   "dependencies": {
-    "UiPath.System.Activities": "[26.10.1]"
+    "UiPath.System.Activities": "[26.10.1]",
+    "UiPath.WebAPI.Activities": "[2.6.0-preview]"
   },
   "webServices": [],
   "entitiesStores": [],
