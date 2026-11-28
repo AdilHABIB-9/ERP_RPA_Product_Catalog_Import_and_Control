@@ -1,21 +1,13 @@
-<<<<<<< HEAD
+# UiPath local files and cache
+.local/
+.Local/
 
-################################################################################
-# Added by UiPath Studio
-# Prevent caching and local artifacts from being committed
-################################################################################
-.local
-################################################################################
-# End of UiPath Studio common ignores
-################################################################################
-
-# Local Odoo credentials
-/UiPath_Odoo_CatalogSync/Data/Config.json
-=======
-.Local
+# UiPath generated metadata
 UiPath_Odoo_CatalogSync/.project/PackageBindingsMetadata.json
 UiPath_Odoo_CatalogSync/.settings/Debug/settings-9e9290da.json
 UiPath_Odoo_CatalogSync/.settings/Release/settings-9e9290da.json
 UiPath_Odoo_CatalogSync/.tmh/config.json
 UiPath_Odoo_CatalogSync/entry-points.json
->>>>>>> origin/feature/data-validation-reporting
+
+# Local Odoo credentials
+/UiPath_Odoo_CatalogSync/Data/Config.json
