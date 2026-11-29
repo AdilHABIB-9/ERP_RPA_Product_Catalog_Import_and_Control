@@ -1,9 +1,22 @@
-.Local
+# UiPath local files and cache
+.local/
+.Local/
+
+# UiPath generated metadata
 UiPath_Odoo_CatalogSync/.project/PackageBindingsMetadata.json
 UiPath_Odoo_CatalogSync/.settings/Debug/settings-9e9290da.json
 UiPath_Odoo_CatalogSync/.settings/Release/settings-9e9290da.json
 UiPath_Odoo_CatalogSync/.tmh/config.json
 UiPath_Odoo_CatalogSync/entry-points.json
-UiPath_Odoo_CatalogSync/Data/Output/execution_log.txt
-UiPath_Odoo_CatalogSync/Data/Output/Resultats_Traitement.xlsx
-UiPath_Odoo_CatalogSync/Data/Config.json
+
+# Local Odoo credentials
+/UiPath_Odoo_CatalogSync/Data/Config.json
+/UiPath_Odoo_CatalogSync/Data/Config.json.bak
+
+# Generated reports and execution logs
+/UiPath_Odoo_CatalogSync/Data/Output/execution_log.txt
+/UiPath_Odoo_CatalogSync/Data/Output/Resultats_Traitement.xlsx
+
+# Generated reporting test files
+/UiPath_Odoo_CatalogSync/Data/Output/test_reporting.xlsx
+/UiPath_Odoo_CatalogSync/Data/Output/test_reporting_log.txt
