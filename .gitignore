@@ -20,3 +20,7 @@ UiPath_Odoo_CatalogSync/entry-points.json
 # Generated reporting test files
 /UiPath_Odoo_CatalogSync/Data/Output/test_reporting.xlsx
 /UiPath_Odoo_CatalogSync/Data/Output/test_reporting_log.txt
+UiPath_Odoo_CatalogSync/.settings/Debug/settings-afad0842.json
+UiPath_Odoo_CatalogSync/.settings/Design/settings-afad0842.json
+UiPath_Odoo_CatalogSync/.settings/Release/settings-afad0842.json
+UiPath_Odoo_CatalogSync/Data/Output/Config.json
