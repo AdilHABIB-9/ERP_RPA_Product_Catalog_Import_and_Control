@@ -1,4 +1,4 @@
-<Activity mc:Ignorable="sap sap2010" x:Class="Test_GenerateOutputs" VisualBasic.Settings="{x:Null}" sap2010:WorkflowViewState.IdRef="Test_GenerateOutputs_1" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+<Activity xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" mc:Ignorable="sap sap2010" x:Class="Test_GenerateOutputs" VisualBasic.Settings="{x:Null}">
   <TextExpression.NamespacesForImplementation>
     <sco:Collection x:TypeArguments="x:String">
       <x:String>System.Activities</x:String>
@@ -30,6 +30,10 @@
       <x:String>System.Runtime.Serialization</x:String>
       <x:String>System.Xml.Serialization</x:String>
       <x:String>System.Linq.Expressions</x:String>
+      <x:String>System.Numerics</x:String>
+      <x:String>UiPath.Excel</x:String>
+      <x:String>UiPath.Platform.ResourceHandling</x:String>
+      <x:String>UiPath.Excel.Activities</x:String>
     </sco:Collection>
   </TextExpression.NamespacesForImplementation>
   <TextExpression.ReferencesForImplementation>
@@ -80,40 +84,558 @@
       <AssemblyReference>NPOI.Core</AssemblyReference>
       <AssemblyReference>System.Collections</AssemblyReference>
       <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
+      <AssemblyReference>System.Runtime.Numerics</AssemblyReference>
+      <AssemblyReference>UiPath.Excel</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>System.IO.FileSystem.AccessControl</AssemblyReference>
+      <AssemblyReference>System.IO.FileSystem.DriveInfo</AssemblyReference>
+      <AssemblyReference>System.IO.FileSystem.Watcher</AssemblyReference>
+      <AssemblyReference>System.IO.Packaging</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="Test_GenerateOutputs" sap:VirtualizedContainerService.HintSize="886.8000000000001,1382.4" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence DisplayName="Test_GenerateOutputs">
     <Sequence.Variables>
       <Variable x:TypeArguments="x:String" Name="testLogPath">
         <Variable.Default>
-          <VisualBasicValue x:TypeArguments="x:String" ExpressionText="&quot;Data\Output\test_reporting_log.txt&quot;" />
+          <VisualBasicValue x:TypeArguments="x:String" ExpressionText="&quot;Data\Output\test_reporting_log.txt&quot;"/>
         </Variable.Default>
       </Variable>
       <Variable x:TypeArguments="x:String" Name="testRunId">
         <Variable.Default>
-          <VisualBasicValue x:TypeArguments="x:String" ExpressionText="&quot;TEST_REPORT_001&quot;" />
+          <VisualBasicValue x:TypeArguments="x:String" ExpressionText="&quot;TEST_REPORT_001&quot;"/>
         </Variable.Default>
       </Variable>
-      <Variable x:TypeArguments="sd:DataTable" Name="testResults" />
+      <Variable x:TypeArguments="sd:DataTable" Name="testResults"/>
+      <Variable x:TypeArguments="x:String" Name="testOutputPath"/>
+      <Variable x:TypeArguments="sd:DataTable" Name="details"/>
+      <Variable x:TypeArguments="sd:DataTable" Name="summary"/>
+      <Variable x:TypeArguments="scg:List(x:String)" Name="beforeLines"/>
+      <Variable x:TypeArguments="scg:List(x:String)" Name="afterLines"/>
+      <Variable x:TypeArguments="x:Int32" Name="rowIndex"/>
     </Sequence.Variables>
-    <sap:WorkflowViewStateService.ViewState>
-      <scg:Dictionary x:TypeArguments="x:String, x:Object">
-        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-      </scg:Dictionary>
-    </sap:WorkflowViewStateService.ViewState>
-    <ui:BuildDataTable DataTable="[testResults]" DisplayName="Build Data Table" sap:VirtualizedContainerService.HintSize="449.6,92" sap2010:WorkflowViewState.IdRef="BuildDataTable_1" TableInfo="&lt;NewDataSet&gt;&#xA;  &lt;xs:schema id=&quot;NewDataSet&quot; xmlns=&quot;&quot; xmlns:xs=&quot;http://www.w3.org/2001/XMLSchema&quot; xmlns:msdata=&quot;urn:schemas-microsoft-com:xml-msdata&quot;&gt;&#xA;    &lt;xs:element name=&quot;NewDataSet&quot; msdata:IsDataSet=&quot;true&quot; msdata:MainDataTable=&quot;TableName&quot; msdata:UseCurrentLocale=&quot;true&quot;&gt;&#xA;      &lt;xs:complexType&gt;&#xA;        &lt;xs:choice minOccurs=&quot;0&quot; maxOccurs=&quot;unbounded&quot;&gt;&#xA;          &lt;xs:element name=&quot;TableName&quot;&gt;&#xA;            &lt;xs:complexType&gt;&#xA;              &lt;xs:sequence&gt;&#xA;                &lt;xs:element name=&quot;RunId&quot; msdata:Caption=&quot;&quot; minOccurs=&quot;0&quot;&gt;&#xA;                  &lt;xs:simpleType&gt;&#xA;                    &lt;xs:restriction base=&quot;xs:string&quot;&gt;&#xA;                      &lt;xs:maxLength value=&quot;100&quot; /&gt;&#xA;                    &lt;/xs:restriction&gt;&#xA;                  &lt;/xs:simpleType&gt;&#xA;                &lt;/xs:element&gt;&#xA;                &lt;xs:element name=&quot;RowNumber&quot; msdata:Caption=&quot;&quot; type=&quot;xs:int&quot; minOccurs=&quot;0&quot; /&gt;&#xA;                &lt;xs:element name=&quot;Reference&quot; msdata:Caption=&quot;&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xA;                &lt;xs:element name=&quot;Name&quot; msdata:Caption=&quot;&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xA;                &lt;xs:element name=&quot;Price&quot; msdata:Caption=&quot;&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xA;                &lt;xs:element name=&quot;Status&quot; msdata:Caption=&quot;&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xA;                &lt;xs:element name=&quot;Message&quot; msdata:Caption=&quot;&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xA;                &lt;xs:element name=&quot;OdooId&quot; msdata:Caption=&quot;&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xA;                &lt;xs:element name=&quot;ProcessedAt&quot; msdata:Caption=&quot;&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xA;              &lt;/xs:sequence&gt;&#xA;            &lt;/xs:complexType&gt;&#xA;          &lt;/xs:element&gt;&#xA;        &lt;/xs:choice&gt;&#xA;      &lt;/xs:complexType&gt;&#xA;    &lt;/xs:element&gt;&#xA;  &lt;/xs:schema&gt;&#xA;&lt;/NewDataSet&gt;" />
-    <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[New Object() {testRunId, 2, &quot;CAT-001&quot;, &quot;Clavier mécanique&quot;, &quot;349.90&quot;, &quot;CREATED&quot;, &quot;Product created successfully&quot;, &quot;101&quot;, DateTime.UtcNow.ToString(&quot;o&quot;)}]" DataTable="[testResults]" DisplayName="Add Data Row" sap:VirtualizedContainerService.HintSize="449.6,220" sap2010:WorkflowViewState.IdRef="AddDataRow_1" />
-    <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[New Object() {testRunId, 3, &quot;CAT-002&quot;, &quot;Souris sans fil&quot;, &quot;189.00&quot;, &quot;UPDATED&quot;, &quot;Product updated successfully&quot;, &quot;102&quot;, DateTime.UtcNow.ToString(&quot;o&quot;)}]" DataTable="[testResults]" DisplayName="Add Data Row" sap:VirtualizedContainerService.HintSize="449.6,220" sap2010:WorkflowViewState.IdRef="AddDataRow_2" />
-    <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[New Object() {testRunId, 4, &quot;CAT-003&quot;, &quot;Casque USB&quot;, &quot;279.50&quot;, &quot;UNCHANGED&quot;, &quot;No changes required&quot;, &quot;103&quot;, DateTime.UtcNow.ToString(&quot;o&quot;)}]" DataTable="[testResults]" DisplayName="Add Data Row" sap:VirtualizedContainerService.HintSize="449.6,220" sap2010:WorkflowViewState.IdRef="AddDataRow_3" />
-    <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[New Object() {testRunId, 5, &quot;CAT-013&quot;, &quot;Adaptateur Ethernet&quot;, &quot;-49.00&quot;, &quot;REJECTED&quot;, &quot;Price cannot be negative&quot;, &quot;&quot;, DateTime.UtcNow.ToString(&quot;o&quot;)}]" DataTable="[testResults]" DisplayName="Add Data Row" sap:VirtualizedContainerService.HintSize="449.6,220" sap2010:WorkflowViewState.IdRef="AddDataRow_4" />
-    <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[New Object() {testRunId, 6, &quot;CAT-005&quot;, &quot;Support ordinateur portable&quot;, &quot;159.90&quot;, &quot;API_ERROR&quot;, &quot;Simulated API connection error&quot;, &quot;&quot;, DateTime.UtcNow.ToString(&quot;o&quot;)}]" DataTable="[testResults]" DisplayName="Add Data Row" sap:VirtualizedContainerService.HintSize="449.6,220" sap2010:WorkflowViewState.IdRef="AddDataRow_5" />
-    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Generate_Outputs - Invoke Workflow File (Workflows\Generate_Outputs.xaml)" sap:VirtualizedContainerService.HintSize="449.6,167.2" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_1" UnSafe="False" WorkflowFileName="Workflows\Generate_Outputs.xaml">
-      <ui:InvokeWorkflowFile.Arguments>
-        <InArgument x:TypeArguments="x:String" x:Key="in_OutputPath">Data\Output\test_reporting.xlsx</InArgument>
-        <InArgument x:TypeArguments="x:String" x:Key="in_LogPath">[testLogPath]</InArgument>
-        <InArgument x:TypeArguments="x:String" x:Key="in_RunId">[testRunId]</InArgument>
-        <InArgument x:TypeArguments="sd:DataTable" x:Key="in_Results">[testResults]</InArgument>
-      </ui:InvokeWorkflowFile.Arguments>
-    </ui:InvokeWorkflowFile>
+    <Assign DisplayName="Use dedicated test output path">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[testOutputPath]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">["Data\Output\test_reporting.xlsx"]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Sequence DisplayName="Run 1: all five statuses">
+      <Assign DisplayName="Generate unique run ID">
+        <Assign.To>
+          <OutArgument x:TypeArguments="x:String">[testRunId]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="x:String">["TEST_REPORT_1_" &amp; Guid.NewGuid().ToString("N")]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <ui:BuildDataTable DataTable="[testResults]" DisplayName="Build Data Table" TableInfo="&lt;NewDataSet&gt;&#10;  &lt;xs:schema id=&quot;NewDataSet&quot; xmlns=&quot;&quot; xmlns:xs=&quot;http://www.w3.org/2001/XMLSchema&quot; xmlns:msdata=&quot;urn:schemas-microsoft-com:xml-msdata&quot;&gt;&#10;    &lt;xs:element name=&quot;NewDataSet&quot; msdata:IsDataSet=&quot;true&quot; msdata:MainDataTable=&quot;TableName&quot; msdata:UseCurrentLocale=&quot;true&quot;&gt;&#10;      &lt;xs:complexType&gt;&#10;        &lt;xs:choice minOccurs=&quot;0&quot; maxOccurs=&quot;unbounded&quot;&gt;&#10;          &lt;xs:element name=&quot;TableName&quot;&gt;&#10;            &lt;xs:complexType&gt;&#10;              &lt;xs:sequence&gt;&#10;                &lt;xs:element name=&quot;RunId&quot; msdata:Caption=&quot;&quot; minOccurs=&quot;0&quot;&gt;&#10;                   &lt;xs:simpleType&gt;&#10;                    &lt;xs:restriction base=&quot;xs:string&quot;&gt;&#10;                      &lt;xs:maxLength value=&quot;100&quot; /&gt;&#10;                    &lt;/xs:restriction&gt;&#10;                  &lt;/xs:simpleType&gt;&#10;                &lt;/xs:element&gt;&#10;                &lt;xs:element name=&quot;RowNumber&quot; msdata:Caption=&quot;&quot; type=&quot;xs:int&quot; minOccurs=&quot;0&quot; /&gt;&#10;                &lt;xs:element name=&quot;Reference&quot; msdata:Caption=&quot;&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#10;                &lt;xs:element name=&quot;Name&quot; msdata:Caption=&quot;&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#10;                &lt;xs:element name=&quot;Price&quot; msdata:Caption=&quot;&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#10;                &lt;xs:element name=&quot;Status&quot; msdata:Caption=&quot;&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#10;                &lt;xs:element name=&quot;Message&quot; msdata:Caption=&quot;&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#10;                &lt;xs:element name=&quot;OdooId&quot; msdata:Caption=&quot;&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#10;                &lt;xs:element name=&quot;ProcessedAt&quot; msdata:Caption=&quot;&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#10;              &lt;/xs:sequence&gt;&#10;            &lt;/xs:complexType&gt;&#10;          &lt;/xs:element&gt;&#10;        &lt;/xs:choice&gt;&#10;      &lt;/xs:complexType&gt;&#10;    &lt;/xs:element&gt;&#10;  &lt;/xs:schema&gt;&#10;&lt;/NewDataSet&gt;"/>
+      <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[New Object() {testRunId, 2, &quot;CAT-001&quot;, &quot;Clavier mécanique&quot;, &quot;349.90&quot;, &quot;CREATED&quot;, &quot;Product created successfully&quot;, &quot;101&quot;, &quot;2026-11-30T10:00:00.0000000Z&quot;}]" DataTable="[testResults]" DisplayName="Add Data Row"/>
+      <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[New Object() {testRunId, 3, &quot;CAT-002&quot;, &quot;Souris sans fil&quot;, &quot;189.00&quot;, &quot;UPDATED&quot;, &quot;Product updated successfully&quot;, &quot;102&quot;, &quot;2026-11-30T10:00:00.0000000Z&quot;}]" DataTable="[testResults]" DisplayName="Add Data Row"/>
+      <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[New Object() {testRunId, 4, &quot;CAT-003&quot;, &quot;Casque USB&quot;, &quot;279.50&quot;, &quot;UNCHANGED&quot;, &quot;No changes required&quot;, &quot;103&quot;, &quot;2026-11-30T10:00:00.0000000Z&quot;}]" DataTable="[testResults]" DisplayName="Add Data Row"/>
+      <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[New Object() {testRunId, 5, &quot;CAT-013&quot;, &quot;Adaptateur Ethernet&quot;, &quot;-49.00&quot;, &quot;REJECTED&quot;, &quot;Price cannot be negative&quot;, &quot;&quot;, &quot;2026-11-30T10:00:00.0000000Z&quot;}]" DataTable="[testResults]" DisplayName="Add Data Row"/>
+      <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[New Object() {testRunId, 6, &quot;CAT-005&quot;, &quot;Support ordinateur portable&quot;, &quot;159.90&quot;, &quot;API_ERROR&quot;, &quot;Simulated API connection error&quot;, &quot;&quot;, &quot;2026-11-30T10:00:00.0000000Z&quot;}]" DataTable="[testResults]" DisplayName="Add Data Row"/>
+      <Assign DisplayName="Snapshot audit log before invocation">
+        <Assign.To>
+          <OutArgument x:TypeArguments="scg:List(x:String)">[beforeLines]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="scg:List(x:String)">[If(System.IO.File.Exists(testLogPath), New System.Collections.Generic.List(Of String)(System.IO.File.ReadAllLines(testLogPath)), New System.Collections.Generic.List(Of String)())]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Generate_Outputs - Invoke Workflow File (Workflows\Generate_Outputs.xaml)" UnSafe="False" WorkflowFileName="Workflows\Generate_Outputs.xaml">
+        <ui:InvokeWorkflowFile.Arguments>
+          <InArgument x:TypeArguments="x:String" x:Key="in_OutputPath">[testOutputPath]</InArgument>
+          <InArgument x:TypeArguments="x:String" x:Key="in_LogPath">[testLogPath]</InArgument>
+          <InArgument x:TypeArguments="x:String" x:Key="in_RunId">[testRunId]</InArgument>
+          <InArgument x:TypeArguments="sd:DataTable" x:Key="in_Results">[testResults]</InArgument>
+        </ui:InvokeWorkflowFile.Arguments>
+      </ui:InvokeWorkflowFile>
+      <If DisplayName="Assert report exists" Condition="[Not System.IO.File.Exists(testOutputPath)]">
+        <If.Then>
+          <Sequence DisplayName="Assertion failed">
+            <Throw Exception="[New System.Exception(&quot;Reporting assertion failed: Excel report was not generated.&quot;)]"/>
+          </Sequence>
+        </If.Then>
+      </If>
+      <ui:ReadRange AddHeaders="True" DataTable="[details]" DisplayName="Read back Details" SheetName="Details" WorkbookPath="[testOutputPath]">
+        <ui:ReadRange.Range>
+          <InArgument x:TypeArguments="x:String">
+            <Literal x:TypeArguments="x:String" Value=""/>
+          </InArgument>
+        </ui:ReadRange.Range>
+      </ui:ReadRange>
+      <ui:ReadRange AddHeaders="True" DataTable="[summary]" DisplayName="Read back Summary" SheetName="Summary" WorkbookPath="[testOutputPath]">
+        <ui:ReadRange.Range>
+          <InArgument x:TypeArguments="x:String">
+            <Literal x:TypeArguments="x:String" Value=""/>
+          </InArgument>
+        </ui:ReadRange.Range>
+      </ui:ReadRange>
+      <If DisplayName="Assert Details schema" Condition="[details Is Nothing OrElse details.Columns.Count &lt;&gt; 9 OrElse Not String.Equals(details.Columns(0).ColumnName, &quot;RunId&quot;, StringComparison.Ordinal) OrElse Not String.Equals(details.Columns(1).ColumnName, &quot;RowNumber&quot;, StringComparison.Ordinal) OrElse Not String.Equals(details.Columns(2).ColumnName, &quot;Reference&quot;, StringComparison.Ordinal) OrElse Not String.Equals(details.Columns(3).ColumnName, &quot;Name&quot;, StringComparison.Ordinal) OrElse Not String.Equals(details.Columns(4).ColumnName, &quot;Price&quot;, StringComparison.Ordinal) OrElse Not String.Equals(details.Columns(5).ColumnName, &quot;Status&quot;, StringComparison.Ordinal) OrElse Not String.Equals(details.Columns(6).ColumnName, &quot;Message&quot;, StringComparison.Ordinal) OrElse Not String.Equals(details.Columns(7).ColumnName, &quot;OdooId&quot;, StringComparison.Ordinal) OrElse Not String.Equals(details.Columns(8).ColumnName, &quot;ProcessedAt&quot;, StringComparison.Ordinal)]">
+        <If.Then>
+          <Sequence DisplayName="Assertion failed">
+            <Throw Exception="[New System.Exception(&quot;Reporting assertion failed: Details column names or count are incorrect.&quot;)]"/>
+          </Sequence>
+        </If.Then>
+      </If>
+      <If DisplayName="Assert five Details rows" Condition="[details.Rows.Count &lt;&gt; 5]">
+        <If.Then>
+          <Sequence DisplayName="Assertion failed">
+            <Throw Exception="[New System.Exception(&quot;Reporting assertion failed: Details expected 5 rows, got &quot; &amp; details.Rows.Count.ToString())]"/>
+          </Sequence>
+        </If.Then>
+      </If>
+      <If DisplayName="Assert Summary schema" Condition="[summary Is Nothing OrElse summary.Columns.Count &lt;&gt; 7 OrElse Not String.Equals(summary.Columns(0).ColumnName, &quot;RunId&quot;, StringComparison.Ordinal) OrElse Not String.Equals(summary.Columns(1).ColumnName, &quot;Total&quot;, StringComparison.Ordinal) OrElse Not String.Equals(summary.Columns(2).ColumnName, &quot;Created&quot;, StringComparison.Ordinal) OrElse Not String.Equals(summary.Columns(3).ColumnName, &quot;Updated&quot;, StringComparison.Ordinal) OrElse Not String.Equals(summary.Columns(4).ColumnName, &quot;Unchanged&quot;, StringComparison.Ordinal) OrElse Not String.Equals(summary.Columns(5).ColumnName, &quot;Rejected&quot;, StringComparison.Ordinal) OrElse Not String.Equals(summary.Columns(6).ColumnName, &quot;APIErrors&quot;, StringComparison.Ordinal)]">
+        <If.Then>
+          <Sequence DisplayName="Assertion failed">
+            <Throw Exception="[New System.Exception(&quot;Reporting assertion failed: Summary column names or count are incorrect.&quot;)]"/>
+          </Sequence>
+        </If.Then>
+      </If>
+      <If DisplayName="Assert one Summary row" Condition="[summary.Rows.Count &lt;&gt; 1]">
+        <If.Then>
+          <Sequence DisplayName="Assertion failed">
+            <Throw Exception="[New System.Exception(&quot;Reporting assertion failed: Summary expected 1 row, got &quot; &amp; summary.Rows.Count.ToString())]"/>
+          </Sequence>
+        </If.Then>
+      </If>
+      <Assign DisplayName="Start Details row comparison">
+        <Assign.To>
+          <OutArgument x:TypeArguments="x:Int32">[rowIndex]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="x:Int32">[0]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <ui:ForEachRow ColumnNames="{x:Null}" CurrentIndex="{x:Null}" DataTable="[testResults]" DisplayName="Verify every Details value">
+        <ui:ForEachRow.Body>
+          <ActivityAction x:TypeArguments="sd:DataRow">
+            <ActivityAction.Argument>
+              <DelegateInArgument x:TypeArguments="sd:DataRow" Name="ExpectedRow"/>
+            </ActivityAction.Argument>
+            <Sequence DisplayName="Check one detail record">
+              <If DisplayName="Assert RunId" Condition="[Not String.Equals(Convert.ToString(details.Rows(rowIndex)(&quot;RunId&quot;), System.Globalization.CultureInfo.InvariantCulture), Convert.ToString(ExpectedRow(&quot;RunId&quot;), System.Globalization.CultureInfo.InvariantCulture), StringComparison.Ordinal)]">
+                <If.Then>
+                  <Sequence DisplayName="Assertion failed">
+                    <Throw Exception="[New System.Exception(&quot;Reporting assertion failed: Details row &quot; &amp; (rowIndex + 1).ToString() &amp; &quot; column RunId differs from fixture.&quot;)]"/>
+                  </Sequence>
+                </If.Then>
+              </If>
+              <If DisplayName="Assert RowNumber" Condition="[Convert.ToDecimal(details.Rows(rowIndex)(&quot;RowNumber&quot;), System.Globalization.CultureInfo.InvariantCulture) &lt;&gt; Convert.ToDecimal(ExpectedRow(&quot;RowNumber&quot;), System.Globalization.CultureInfo.InvariantCulture)]">
+                <If.Then>
+                  <Sequence DisplayName="Assertion failed">
+                    <Throw Exception="[New System.Exception(&quot;Reporting assertion failed: Details row &quot; &amp; (rowIndex + 1).ToString() &amp; &quot; column RowNumber differs from fixture.&quot;)]"/>
+                  </Sequence>
+                </If.Then>
+              </If>
+              <If DisplayName="Assert Reference" Condition="[Not String.Equals(Convert.ToString(details.Rows(rowIndex)(&quot;Reference&quot;), System.Globalization.CultureInfo.InvariantCulture), Convert.ToString(ExpectedRow(&quot;Reference&quot;), System.Globalization.CultureInfo.InvariantCulture), StringComparison.Ordinal)]">
+                <If.Then>
+                  <Sequence DisplayName="Assertion failed">
+                    <Throw Exception="[New System.Exception(&quot;Reporting assertion failed: Details row &quot; &amp; (rowIndex + 1).ToString() &amp; &quot; column Reference differs from fixture.&quot;)]"/>
+                  </Sequence>
+                </If.Then>
+              </If>
+              <If DisplayName="Assert Name" Condition="[Not String.Equals(Convert.ToString(details.Rows(rowIndex)(&quot;Name&quot;), System.Globalization.CultureInfo.InvariantCulture), Convert.ToString(ExpectedRow(&quot;Name&quot;), System.Globalization.CultureInfo.InvariantCulture), StringComparison.Ordinal)]">
+                <If.Then>
+                  <Sequence DisplayName="Assertion failed">
+                    <Throw Exception="[New System.Exception(&quot;Reporting assertion failed: Details row &quot; &amp; (rowIndex + 1).ToString() &amp; &quot; column Name differs from fixture.&quot;)]"/>
+                  </Sequence>
+                </If.Then>
+              </If>
+              <If DisplayName="Assert Price" Condition="[Convert.ToDecimal(details.Rows(rowIndex)(&quot;Price&quot;), System.Globalization.CultureInfo.InvariantCulture) &lt;&gt; Convert.ToDecimal(ExpectedRow(&quot;Price&quot;), System.Globalization.CultureInfo.InvariantCulture)]">
+                <If.Then>
+                  <Sequence DisplayName="Assertion failed">
+                    <Throw Exception="[New System.Exception(&quot;Reporting assertion failed: Details row &quot; &amp; (rowIndex + 1).ToString() &amp; &quot; column Price differs from fixture.&quot;)]"/>
+                  </Sequence>
+                </If.Then>
+              </If>
+              <If DisplayName="Assert Status" Condition="[Not String.Equals(Convert.ToString(details.Rows(rowIndex)(&quot;Status&quot;), System.Globalization.CultureInfo.InvariantCulture), Convert.ToString(ExpectedRow(&quot;Status&quot;), System.Globalization.CultureInfo.InvariantCulture), StringComparison.Ordinal)]">
+                <If.Then>
+                  <Sequence DisplayName="Assertion failed">
+                    <Throw Exception="[New System.Exception(&quot;Reporting assertion failed: Details row &quot; &amp; (rowIndex + 1).ToString() &amp; &quot; column Status differs from fixture.&quot;)]"/>
+                  </Sequence>
+                </If.Then>
+              </If>
+              <If DisplayName="Assert Message" Condition="[Not String.Equals(Convert.ToString(details.Rows(rowIndex)(&quot;Message&quot;), System.Globalization.CultureInfo.InvariantCulture), Convert.ToString(ExpectedRow(&quot;Message&quot;), System.Globalization.CultureInfo.InvariantCulture), StringComparison.Ordinal)]">
+                <If.Then>
+                  <Sequence DisplayName="Assertion failed">
+                    <Throw Exception="[New System.Exception(&quot;Reporting assertion failed: Details row &quot; &amp; (rowIndex + 1).ToString() &amp; &quot; column Message differs from fixture.&quot;)]"/>
+                  </Sequence>
+                </If.Then>
+              </If>
+              <If DisplayName="Assert OdooId" Condition="[Not String.Equals(Convert.ToString(details.Rows(rowIndex)(&quot;OdooId&quot;), System.Globalization.CultureInfo.InvariantCulture), Convert.ToString(ExpectedRow(&quot;OdooId&quot;), System.Globalization.CultureInfo.InvariantCulture), StringComparison.Ordinal)]">
+                <If.Then>
+                  <Sequence DisplayName="Assertion failed">
+                    <Throw Exception="[New System.Exception(&quot;Reporting assertion failed: Details row &quot; &amp; (rowIndex + 1).ToString() &amp; &quot; column OdooId differs from fixture.&quot;)]"/>
+                  </Sequence>
+                </If.Then>
+              </If>
+              <If DisplayName="Assert ProcessedAt" Condition="[Not String.Equals(Convert.ToString(details.Rows(rowIndex)(&quot;ProcessedAt&quot;), System.Globalization.CultureInfo.InvariantCulture), Convert.ToString(ExpectedRow(&quot;ProcessedAt&quot;), System.Globalization.CultureInfo.InvariantCulture), StringComparison.Ordinal)]">
+                <If.Then>
+                  <Sequence DisplayName="Assertion failed">
+                    <Throw Exception="[New System.Exception(&quot;Reporting assertion failed: Details row &quot; &amp; (rowIndex + 1).ToString() &amp; &quot; column ProcessedAt differs from fixture.&quot;)]"/>
+                  </Sequence>
+                </If.Then>
+              </If>
+              <Assign DisplayName="Advance Details row index">
+                <Assign.To>
+                  <OutArgument x:TypeArguments="x:Int32">[rowIndex]</OutArgument>
+                </Assign.To>
+                <Assign.Value>
+                  <InArgument x:TypeArguments="x:Int32">[rowIndex + 1]</InArgument>
+                </Assign.Value>
+              </Assign>
+            </Sequence>
+          </ActivityAction>
+        </ui:ForEachRow.Body>
+      </ui:ForEachRow>
+      <If DisplayName="Assert Summary RunId" Condition="[Not String.Equals(Convert.ToString(summary.Rows(0)(&quot;RunId&quot;), System.Globalization.CultureInfo.InvariantCulture), testRunId, StringComparison.Ordinal)]">
+        <If.Then>
+          <Sequence DisplayName="Assertion failed">
+            <Throw Exception="[New System.Exception(&quot;Reporting assertion failed: Summary RunId is incorrect.&quot;)]"/>
+          </Sequence>
+        </If.Then>
+      </If>
+      <If DisplayName="Assert Summary Total" Condition="[Convert.ToDecimal(summary.Rows(0)(&quot;Total&quot;), System.Globalization.CultureInfo.InvariantCulture) &lt;&gt; 5D]">
+        <If.Then>
+          <Sequence DisplayName="Assertion failed">
+            <Throw Exception="[New System.Exception(&quot;Reporting assertion failed: Summary Total expected 5.&quot;)]"/>
+          </Sequence>
+        </If.Then>
+      </If>
+      <If DisplayName="Assert Summary Created" Condition="[Convert.ToDecimal(summary.Rows(0)(&quot;Created&quot;), System.Globalization.CultureInfo.InvariantCulture) &lt;&gt; 1D]">
+        <If.Then>
+          <Sequence DisplayName="Assertion failed">
+            <Throw Exception="[New System.Exception(&quot;Reporting assertion failed: Summary Created expected 1.&quot;)]"/>
+          </Sequence>
+        </If.Then>
+      </If>
+      <If DisplayName="Assert Summary Updated" Condition="[Convert.ToDecimal(summary.Rows(0)(&quot;Updated&quot;), System.Globalization.CultureInfo.InvariantCulture) &lt;&gt; 1D]">
+        <If.Then>
+          <Sequence DisplayName="Assertion failed">
+            <Throw Exception="[New System.Exception(&quot;Reporting assertion failed: Summary Updated expected 1.&quot;)]"/>
+          </Sequence>
+        </If.Then>
+      </If>
+      <If DisplayName="Assert Summary Unchanged" Condition="[Convert.ToDecimal(summary.Rows(0)(&quot;Unchanged&quot;), System.Globalization.CultureInfo.InvariantCulture) &lt;&gt; 1D]">
+        <If.Then>
+          <Sequence DisplayName="Assertion failed">
+            <Throw Exception="[New System.Exception(&quot;Reporting assertion failed: Summary Unchanged expected 1.&quot;)]"/>
+          </Sequence>
+        </If.Then>
+      </If>
+      <If DisplayName="Assert Summary Rejected" Condition="[Convert.ToDecimal(summary.Rows(0)(&quot;Rejected&quot;), System.Globalization.CultureInfo.InvariantCulture) &lt;&gt; 1D]">
+        <If.Then>
+          <Sequence DisplayName="Assertion failed">
+            <Throw Exception="[New System.Exception(&quot;Reporting assertion failed: Summary Rejected expected 1.&quot;)]"/>
+          </Sequence>
+        </If.Then>
+      </If>
+      <If DisplayName="Assert Summary APIErrors" Condition="[Convert.ToDecimal(summary.Rows(0)(&quot;APIErrors&quot;), System.Globalization.CultureInfo.InvariantCulture) &lt;&gt; 1D]">
+        <If.Then>
+          <Sequence DisplayName="Assertion failed">
+            <Throw Exception="[New System.Exception(&quot;Reporting assertion failed: Summary APIErrors expected 1.&quot;)]"/>
+          </Sequence>
+        </If.Then>
+      </If>
+      <If DisplayName="Assert log exists" Condition="[Not System.IO.File.Exists(testLogPath)]">
+        <If.Then>
+          <Sequence DisplayName="Assertion failed">
+            <Throw Exception="[New System.Exception(&quot;Reporting assertion failed: audit log was not created.&quot;)]"/>
+          </Sequence>
+        </If.Then>
+      </If>
+      <Assign DisplayName="Read audit log after invocation">
+        <Assign.To>
+          <OutArgument x:TypeArguments="scg:List(x:String)">[afterLines]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="scg:List(x:String)">[New System.Collections.Generic.List(Of String)(System.IO.File.ReadAllLines(testLogPath))]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <If DisplayName="Assert exactly one entry appended" Condition="[afterLines.Count &lt;&gt; beforeLines.Count + 1]">
+        <If.Then>
+          <Sequence DisplayName="Assertion failed">
+            <Throw Exception="[New System.Exception(&quot;Reporting assertion failed: audit log must append exactly one line.&quot;)]"/>
+          </Sequence>
+        </If.Then>
+      </If>
+      <If DisplayName="Assert previous log entries unchanged" Condition="[Not afterLines.Take(beforeLines.Count).SequenceEqual(beforeLines)]">
+        <If.Then>
+          <Sequence DisplayName="Assertion failed">
+            <Throw Exception="[New System.Exception(&quot;Reporting assertion failed: previous audit entries were modified.&quot;)]"/>
+          </Sequence>
+        </If.Then>
+      </If>
+      <If DisplayName="Assert exact new audit summary" Condition="[Not afterLines(afterLines.Count - 1).EndsWith(&quot; UTC | INFO | RUN_ID=&quot; &amp; testRunId &amp; &quot; | REPORTING | Total=5 | Created=1 | Updated=1 | Unchanged=1 | Rejected=1 | API Errors=1&quot;, StringComparison.Ordinal)]">
+        <If.Then>
+          <Sequence DisplayName="Assertion failed">
+            <Throw Exception="[New System.Exception(&quot;Reporting assertion failed: new audit line has incorrect Run ID or counters.&quot;)]"/>
+          </Sequence>
+        </If.Then>
+      </If>
+      <ui:LogMessage DisplayName="Log verified run 1" Level="Info" Message="[&quot;PASS | Run 1 | Details=5 | Summary=1 | Created=1 | Updated=1 | Unchanged=1 | Rejected=1 | API Errors=1 | Audit append verified&quot;]"/>
+    </Sequence>
+    <Sequence DisplayName="Run 2: overwrite report with changed counts">
+      <Assign DisplayName="Generate unique run ID">
+        <Assign.To>
+          <OutArgument x:TypeArguments="x:String">[testRunId]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="x:String">["TEST_REPORT_2_" &amp; Guid.NewGuid().ToString("N")]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <ui:BuildDataTable DataTable="[testResults]" DisplayName="Build Data Table" TableInfo="&lt;NewDataSet&gt;&#10;  &lt;xs:schema id=&quot;NewDataSet&quot; xmlns=&quot;&quot; xmlns:xs=&quot;http://www.w3.org/2001/XMLSchema&quot; xmlns:msdata=&quot;urn:schemas-microsoft-com:xml-msdata&quot;&gt;&#10;    &lt;xs:element name=&quot;NewDataSet&quot; msdata:IsDataSet=&quot;true&quot; msdata:MainDataTable=&quot;TableName&quot; msdata:UseCurrentLocale=&quot;true&quot;&gt;&#10;      &lt;xs:complexType&gt;&#10;        &lt;xs:choice minOccurs=&quot;0&quot; maxOccurs=&quot;unbounded&quot;&gt;&#10;          &lt;xs:element name=&quot;TableName&quot;&gt;&#10;            &lt;xs:complexType&gt;&#10;              &lt;xs:sequence&gt;&#10;                &lt;xs:element name=&quot;RunId&quot; msdata:Caption=&quot;&quot; minOccurs=&quot;0&quot;&gt;&#10;                   &lt;xs:simpleType&gt;&#10;                    &lt;xs:restriction base=&quot;xs:string&quot;&gt;&#10;                      &lt;xs:maxLength value=&quot;100&quot; /&gt;&#10;                    &lt;/xs:restriction&gt;&#10;                  &lt;/xs:simpleType&gt;&#10;                &lt;/xs:element&gt;&#10;                &lt;xs:element name=&quot;RowNumber&quot; msdata:Caption=&quot;&quot; type=&quot;xs:int&quot; minOccurs=&quot;0&quot; /&gt;&#10;                &lt;xs:element name=&quot;Reference&quot; msdata:Caption=&quot;&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#10;                &lt;xs:element name=&quot;Name&quot; msdata:Caption=&quot;&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#10;                &lt;xs:element name=&quot;Price&quot; msdata:Caption=&quot;&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#10;                &lt;xs:element name=&quot;Status&quot; msdata:Caption=&quot;&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#10;                &lt;xs:element name=&quot;Message&quot; msdata:Caption=&quot;&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#10;                &lt;xs:element name=&quot;OdooId&quot; msdata:Caption=&quot;&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#10;                &lt;xs:element name=&quot;ProcessedAt&quot; msdata:Caption=&quot;&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#10;              &lt;/xs:sequence&gt;&#10;            &lt;/xs:complexType&gt;&#10;          &lt;/xs:element&gt;&#10;        &lt;/xs:choice&gt;&#10;      &lt;/xs:complexType&gt;&#10;    &lt;/xs:element&gt;&#10;  &lt;/xs:schema&gt;&#10;&lt;/NewDataSet&gt;"/>
+      <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[New Object() {testRunId, 2, &quot;CAT-001&quot;, &quot;Clavier mécanique&quot;, &quot;349.90&quot;, &quot;CREATED&quot;, &quot;Product created successfully&quot;, &quot;101&quot;, &quot;2026-11-30T10:00:00.0000000Z&quot;}]" DataTable="[testResults]" DisplayName="Add Data Row"/>
+      <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[New Object() {testRunId, 3, &quot;CAT-002&quot;, &quot;Souris sans fil&quot;, &quot;189.00&quot;, &quot;CREATED&quot;, &quot;Product created successfully&quot;, &quot;102&quot;, &quot;2026-11-30T10:00:00.0000000Z&quot;}]" DataTable="[testResults]" DisplayName="Add Data Row"/>
+      <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[New Object() {testRunId, 4, &quot;CAT-003&quot;, &quot;Casque USB&quot;, &quot;279.50&quot;, &quot;UNCHANGED&quot;, &quot;No changes required&quot;, &quot;103&quot;, &quot;2026-11-30T10:00:00.0000000Z&quot;}]" DataTable="[testResults]" DisplayName="Add Data Row"/>
+      <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[New Object() {testRunId, 5, &quot;CAT-013&quot;, &quot;Adaptateur Ethernet&quot;, &quot;-49.00&quot;, &quot;REJECTED&quot;, &quot;Price cannot be negative&quot;, &quot;&quot;, &quot;2026-11-30T10:00:00.0000000Z&quot;}]" DataTable="[testResults]" DisplayName="Add Data Row"/>
+      <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[New Object() {testRunId, 6, &quot;CAT-005&quot;, &quot;Support ordinateur portable&quot;, &quot;159.90&quot;, &quot;API_ERROR&quot;, &quot;Simulated API connection error&quot;, &quot;&quot;, &quot;2026-11-30T10:00:00.0000000Z&quot;}]" DataTable="[testResults]" DisplayName="Add Data Row"/>
+      <Assign DisplayName="Snapshot audit log before invocation">
+        <Assign.To>
+          <OutArgument x:TypeArguments="scg:List(x:String)">[beforeLines]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="scg:List(x:String)">[If(System.IO.File.Exists(testLogPath), New System.Collections.Generic.List(Of String)(System.IO.File.ReadAllLines(testLogPath)), New System.Collections.Generic.List(Of String)())]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Generate_Outputs - Invoke Workflow File (Workflows\Generate_Outputs.xaml)" UnSafe="False" WorkflowFileName="Workflows\Generate_Outputs.xaml">
+        <ui:InvokeWorkflowFile.Arguments>
+          <InArgument x:TypeArguments="x:String" x:Key="in_OutputPath">[testOutputPath]</InArgument>
+          <InArgument x:TypeArguments="x:String" x:Key="in_LogPath">[testLogPath]</InArgument>
+          <InArgument x:TypeArguments="x:String" x:Key="in_RunId">[testRunId]</InArgument>
+          <InArgument x:TypeArguments="sd:DataTable" x:Key="in_Results">[testResults]</InArgument>
+        </ui:InvokeWorkflowFile.Arguments>
+      </ui:InvokeWorkflowFile>
+      <If DisplayName="Assert report exists" Condition="[Not System.IO.File.Exists(testOutputPath)]">
+        <If.Then>
+          <Sequence DisplayName="Assertion failed">
+            <Throw Exception="[New System.Exception(&quot;Reporting assertion failed: Excel report was not generated.&quot;)]"/>
+          </Sequence>
+        </If.Then>
+      </If>
+      <ui:ReadRange AddHeaders="True" DataTable="[details]" DisplayName="Read back Details" SheetName="Details" WorkbookPath="[testOutputPath]">
+        <ui:ReadRange.Range>
+          <InArgument x:TypeArguments="x:String">
+            <Literal x:TypeArguments="x:String" Value=""/>
+          </InArgument>
+        </ui:ReadRange.Range>
+      </ui:ReadRange>
+      <ui:ReadRange AddHeaders="True" DataTable="[summary]" DisplayName="Read back Summary" SheetName="Summary" WorkbookPath="[testOutputPath]">
+        <ui:ReadRange.Range>
+          <InArgument x:TypeArguments="x:String">
+            <Literal x:TypeArguments="x:String" Value=""/>
+          </InArgument>
+        </ui:ReadRange.Range>
+      </ui:ReadRange>
+      <If DisplayName="Assert Details schema" Condition="[details Is Nothing OrElse details.Columns.Count &lt;&gt; 9 OrElse Not String.Equals(details.Columns(0).ColumnName, &quot;RunId&quot;, StringComparison.Ordinal) OrElse Not String.Equals(details.Columns(1).ColumnName, &quot;RowNumber&quot;, StringComparison.Ordinal) OrElse Not String.Equals(details.Columns(2).ColumnName, &quot;Reference&quot;, StringComparison.Ordinal) OrElse Not String.Equals(details.Columns(3).ColumnName, &quot;Name&quot;, StringComparison.Ordinal) OrElse Not String.Equals(details.Columns(4).ColumnName, &quot;Price&quot;, StringComparison.Ordinal) OrElse Not String.Equals(details.Columns(5).ColumnName, &quot;Status&quot;, StringComparison.Ordinal) OrElse Not String.Equals(details.Columns(6).ColumnName, &quot;Message&quot;, StringComparison.Ordinal) OrElse Not String.Equals(details.Columns(7).ColumnName, &quot;OdooId&quot;, StringComparison.Ordinal) OrElse Not String.Equals(details.Columns(8).ColumnName, &quot;ProcessedAt&quot;, StringComparison.Ordinal)]">
+        <If.Then>
+          <Sequence DisplayName="Assertion failed">
+            <Throw Exception="[New System.Exception(&quot;Reporting assertion failed: Details column names or count are incorrect.&quot;)]"/>
+          </Sequence>
+        </If.Then>
+      </If>
+      <If DisplayName="Assert five Details rows" Condition="[details.Rows.Count &lt;&gt; 5]">
+        <If.Then>
+          <Sequence DisplayName="Assertion failed">
+            <Throw Exception="[New System.Exception(&quot;Reporting assertion failed: Details expected 5 rows, got &quot; &amp; details.Rows.Count.ToString())]"/>
+          </Sequence>
+        </If.Then>
+      </If>
+      <If DisplayName="Assert Summary schema" Condition="[summary Is Nothing OrElse summary.Columns.Count &lt;&gt; 7 OrElse Not String.Equals(summary.Columns(0).ColumnName, &quot;RunId&quot;, StringComparison.Ordinal) OrElse Not String.Equals(summary.Columns(1).ColumnName, &quot;Total&quot;, StringComparison.Ordinal) OrElse Not String.Equals(summary.Columns(2).ColumnName, &quot;Created&quot;, StringComparison.Ordinal) OrElse Not String.Equals(summary.Columns(3).ColumnName, &quot;Updated&quot;, StringComparison.Ordinal) OrElse Not String.Equals(summary.Columns(4).ColumnName, &quot;Unchanged&quot;, StringComparison.Ordinal) OrElse Not String.Equals(summary.Columns(5).ColumnName, &quot;Rejected&quot;, StringComparison.Ordinal) OrElse Not String.Equals(summary.Columns(6).ColumnName, &quot;APIErrors&quot;, StringComparison.Ordinal)]">
+        <If.Then>
+          <Sequence DisplayName="Assertion failed">
+            <Throw Exception="[New System.Exception(&quot;Reporting assertion failed: Summary column names or count are incorrect.&quot;)]"/>
+          </Sequence>
+        </If.Then>
+      </If>
+      <If DisplayName="Assert one Summary row" Condition="[summary.Rows.Count &lt;&gt; 1]">
+        <If.Then>
+          <Sequence DisplayName="Assertion failed">
+            <Throw Exception="[New System.Exception(&quot;Reporting assertion failed: Summary expected 1 row, got &quot; &amp; summary.Rows.Count.ToString())]"/>
+          </Sequence>
+        </If.Then>
+      </If>
+      <Assign DisplayName="Start Details row comparison">
+        <Assign.To>
+          <OutArgument x:TypeArguments="x:Int32">[rowIndex]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="x:Int32">[0]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <ui:ForEachRow ColumnNames="{x:Null}" CurrentIndex="{x:Null}" DataTable="[testResults]" DisplayName="Verify every Details value">
+        <ui:ForEachRow.Body>
+          <ActivityAction x:TypeArguments="sd:DataRow">
+            <ActivityAction.Argument>
+              <DelegateInArgument x:TypeArguments="sd:DataRow" Name="ExpectedRow"/>
+            </ActivityAction.Argument>
+            <Sequence DisplayName="Check one detail record">
+              <If DisplayName="Assert RunId" Condition="[Not String.Equals(Convert.ToString(details.Rows(rowIndex)(&quot;RunId&quot;), System.Globalization.CultureInfo.InvariantCulture), Convert.ToString(ExpectedRow(&quot;RunId&quot;), System.Globalization.CultureInfo.InvariantCulture), StringComparison.Ordinal)]">
+                <If.Then>
+                  <Sequence DisplayName="Assertion failed">
+                    <Throw Exception="[New System.Exception(&quot;Reporting assertion failed: Details row &quot; &amp; (rowIndex + 1).ToString() &amp; &quot; column RunId differs from fixture.&quot;)]"/>
+                  </Sequence>
+                </If.Then>
+              </If>
+              <If DisplayName="Assert RowNumber" Condition="[Convert.ToDecimal(details.Rows(rowIndex)(&quot;RowNumber&quot;), System.Globalization.CultureInfo.InvariantCulture) &lt;&gt; Convert.ToDecimal(ExpectedRow(&quot;RowNumber&quot;), System.Globalization.CultureInfo.InvariantCulture)]">
+                <If.Then>
+                  <Sequence DisplayName="Assertion failed">
+                    <Throw Exception="[New System.Exception(&quot;Reporting assertion failed: Details row &quot; &amp; (rowIndex + 1).ToString() &amp; &quot; column RowNumber differs from fixture.&quot;)]"/>
+                  </Sequence>
+                </If.Then>
+              </If>
+              <If DisplayName="Assert Reference" Condition="[Not String.Equals(Convert.ToString(details.Rows(rowIndex)(&quot;Reference&quot;), System.Globalization.CultureInfo.InvariantCulture), Convert.ToString(ExpectedRow(&quot;Reference&quot;), System.Globalization.CultureInfo.InvariantCulture), StringComparison.Ordinal)]">
+                <If.Then>
+                  <Sequence DisplayName="Assertion failed">
+                    <Throw Exception="[New System.Exception(&quot;Reporting assertion failed: Details row &quot; &amp; (rowIndex + 1).ToString() &amp; &quot; column Reference differs from fixture.&quot;)]"/>
+                  </Sequence>
+                </If.Then>
+              </If>
+              <If DisplayName="Assert Name" Condition="[Not String.Equals(Convert.ToString(details.Rows(rowIndex)(&quot;Name&quot;), System.Globalization.CultureInfo.InvariantCulture), Convert.ToString(ExpectedRow(&quot;Name&quot;), System.Globalization.CultureInfo.InvariantCulture), StringComparison.Ordinal)]">
+                <If.Then>
+                  <Sequence DisplayName="Assertion failed">
+                    <Throw Exception="[New System.Exception(&quot;Reporting assertion failed: Details row &quot; &amp; (rowIndex + 1).ToString() &amp; &quot; column Name differs from fixture.&quot;)]"/>
+                  </Sequence>
+                </If.Then>
+              </If>
+              <If DisplayName="Assert Price" Condition="[Convert.ToDecimal(details.Rows(rowIndex)(&quot;Price&quot;), System.Globalization.CultureInfo.InvariantCulture) &lt;&gt; Convert.ToDecimal(ExpectedRow(&quot;Price&quot;), System.Globalization.CultureInfo.InvariantCulture)]">
+                <If.Then>
+                  <Sequence DisplayName="Assertion failed">
+                    <Throw Exception="[New System.Exception(&quot;Reporting assertion failed: Details row &quot; &amp; (rowIndex + 1).ToString() &amp; &quot; column Price differs from fixture.&quot;)]"/>
+                  </Sequence>
+                </If.Then>
+              </If>
+              <If DisplayName="Assert Status" Condition="[Not String.Equals(Convert.ToString(details.Rows(rowIndex)(&quot;Status&quot;), System.Globalization.CultureInfo.InvariantCulture), Convert.ToString(ExpectedRow(&quot;Status&quot;), System.Globalization.CultureInfo.InvariantCulture), StringComparison.Ordinal)]">
+                <If.Then>
+                  <Sequence DisplayName="Assertion failed">
+                    <Throw Exception="[New System.Exception(&quot;Reporting assertion failed: Details row &quot; &amp; (rowIndex + 1).ToString() &amp; &quot; column Status differs from fixture.&quot;)]"/>
+                  </Sequence>
+                </If.Then>
+              </If>
+              <If DisplayName="Assert Message" Condition="[Not String.Equals(Convert.ToString(details.Rows(rowIndex)(&quot;Message&quot;), System.Globalization.CultureInfo.InvariantCulture), Convert.ToString(ExpectedRow(&quot;Message&quot;), System.Globalization.CultureInfo.InvariantCulture), StringComparison.Ordinal)]">
+                <If.Then>
+                  <Sequence DisplayName="Assertion failed">
+                    <Throw Exception="[New System.Exception(&quot;Reporting assertion failed: Details row &quot; &amp; (rowIndex + 1).ToString() &amp; &quot; column Message differs from fixture.&quot;)]"/>
+                  </Sequence>
+                </If.Then>
+              </If>
+              <If DisplayName="Assert OdooId" Condition="[Not String.Equals(Convert.ToString(details.Rows(rowIndex)(&quot;OdooId&quot;), System.Globalization.CultureInfo.InvariantCulture), Convert.ToString(ExpectedRow(&quot;OdooId&quot;), System.Globalization.CultureInfo.InvariantCulture), StringComparison.Ordinal)]">
+                <If.Then>
+                  <Sequence DisplayName="Assertion failed">
+                    <Throw Exception="[New System.Exception(&quot;Reporting assertion failed: Details row &quot; &amp; (rowIndex + 1).ToString() &amp; &quot; column OdooId differs from fixture.&quot;)]"/>
+                  </Sequence>
+                </If.Then>
+              </If>
+              <If DisplayName="Assert ProcessedAt" Condition="[Not String.Equals(Convert.ToString(details.Rows(rowIndex)(&quot;ProcessedAt&quot;), System.Globalization.CultureInfo.InvariantCulture), Convert.ToString(ExpectedRow(&quot;ProcessedAt&quot;), System.Globalization.CultureInfo.InvariantCulture), StringComparison.Ordinal)]">
+                <If.Then>
+                  <Sequence DisplayName="Assertion failed">
+                    <Throw Exception="[New System.Exception(&quot;Reporting assertion failed: Details row &quot; &amp; (rowIndex + 1).ToString() &amp; &quot; column ProcessedAt differs from fixture.&quot;)]"/>
+                  </Sequence>
+                </If.Then>
+              </If>
+              <Assign DisplayName="Advance Details row index">
+                <Assign.To>
+                  <OutArgument x:TypeArguments="x:Int32">[rowIndex]</OutArgument>
+                </Assign.To>
+                <Assign.Value>
+                  <InArgument x:TypeArguments="x:Int32">[rowIndex + 1]</InArgument>
+                </Assign.Value>
+              </Assign>
+            </Sequence>
+          </ActivityAction>
+        </ui:ForEachRow.Body>
+      </ui:ForEachRow>
+      <If DisplayName="Assert Summary RunId" Condition="[Not String.Equals(Convert.ToString(summary.Rows(0)(&quot;RunId&quot;), System.Globalization.CultureInfo.InvariantCulture), testRunId, StringComparison.Ordinal)]">
+        <If.Then>
+          <Sequence DisplayName="Assertion failed">
+            <Throw Exception="[New System.Exception(&quot;Reporting assertion failed: Summary RunId is incorrect.&quot;)]"/>
+          </Sequence>
+        </If.Then>
+      </If>
+      <If DisplayName="Assert Summary Total" Condition="[Convert.ToDecimal(summary.Rows(0)(&quot;Total&quot;), System.Globalization.CultureInfo.InvariantCulture) &lt;&gt; 5D]">
+        <If.Then>
+          <Sequence DisplayName="Assertion failed">
+            <Throw Exception="[New System.Exception(&quot;Reporting assertion failed: Summary Total expected 5.&quot;)]"/>
+          </Sequence>
+        </If.Then>
+      </If>
+      <If DisplayName="Assert Summary Created" Condition="[Convert.ToDecimal(summary.Rows(0)(&quot;Created&quot;), System.Globalization.CultureInfo.InvariantCulture) &lt;&gt; 2D]">
+        <If.Then>
+          <Sequence DisplayName="Assertion failed">
+            <Throw Exception="[New System.Exception(&quot;Reporting assertion failed: Summary Created expected 2.&quot;)]"/>
+          </Sequence>
+        </If.Then>
+      </If>
+      <If DisplayName="Assert Summary Updated" Condition="[Convert.ToDecimal(summary.Rows(0)(&quot;Updated&quot;), System.Globalization.CultureInfo.InvariantCulture) &lt;&gt; 0D]">
+        <If.Then>
+          <Sequence DisplayName="Assertion failed">
+            <Throw Exception="[New System.Exception(&quot;Reporting assertion failed: Summary Updated expected 0.&quot;)]"/>
+          </Sequence>
+        </If.Then>
+      </If>
+      <If DisplayName="Assert Summary Unchanged" Condition="[Convert.ToDecimal(summary.Rows(0)(&quot;Unchanged&quot;), System.Globalization.CultureInfo.InvariantCulture) &lt;&gt; 1D]">
+        <If.Then>
+          <Sequence DisplayName="Assertion failed">
+            <Throw Exception="[New System.Exception(&quot;Reporting assertion failed: Summary Unchanged expected 1.&quot;)]"/>
+          </Sequence>
+        </If.Then>
+      </If>
+      <If DisplayName="Assert Summary Rejected" Condition="[Convert.ToDecimal(summary.Rows(0)(&quot;Rejected&quot;), System.Globalization.CultureInfo.InvariantCulture) &lt;&gt; 1D]">
+        <If.Then>
+          <Sequence DisplayName="Assertion failed">
+            <Throw Exception="[New System.Exception(&quot;Reporting assertion failed: Summary Rejected expected 1.&quot;)]"/>
+          </Sequence>
+        </If.Then>
+      </If>
+      <If DisplayName="Assert Summary APIErrors" Condition="[Convert.ToDecimal(summary.Rows(0)(&quot;APIErrors&quot;), System.Globalization.CultureInfo.InvariantCulture) &lt;&gt; 1D]">
+        <If.Then>
+          <Sequence DisplayName="Assertion failed">
+            <Throw Exception="[New System.Exception(&quot;Reporting assertion failed: Summary APIErrors expected 1.&quot;)]"/>
+          </Sequence>
+        </If.Then>
+      </If>
+      <If DisplayName="Assert log exists" Condition="[Not System.IO.File.Exists(testLogPath)]">
+        <If.Then>
+          <Sequence DisplayName="Assertion failed">
+            <Throw Exception="[New System.Exception(&quot;Reporting assertion failed: audit log was not created.&quot;)]"/>
+          </Sequence>
+        </If.Then>
+      </If>
+      <Assign DisplayName="Read audit log after invocation">
+        <Assign.To>
+          <OutArgument x:TypeArguments="scg:List(x:String)">[afterLines]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="scg:List(x:String)">[New System.Collections.Generic.List(Of String)(System.IO.File.ReadAllLines(testLogPath))]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <If DisplayName="Assert exactly one entry appended" Condition="[afterLines.Count &lt;&gt; beforeLines.Count + 1]">
+        <If.Then>
+          <Sequence DisplayName="Assertion failed">
+            <Throw Exception="[New System.Exception(&quot;Reporting assertion failed: audit log must append exactly one line.&quot;)]"/>
+          </Sequence>
+        </If.Then>
+      </If>
+      <If DisplayName="Assert previous log entries unchanged" Condition="[Not afterLines.Take(beforeLines.Count).SequenceEqual(beforeLines)]">
+        <If.Then>
+          <Sequence DisplayName="Assertion failed">
+            <Throw Exception="[New System.Exception(&quot;Reporting assertion failed: previous audit entries were modified.&quot;)]"/>
+          </Sequence>
+        </If.Then>
+      </If>
+      <If DisplayName="Assert exact new audit summary" Condition="[Not afterLines(afterLines.Count - 1).EndsWith(&quot; UTC | INFO | RUN_ID=&quot; &amp; testRunId &amp; &quot; | REPORTING | Total=5 | Created=2 | Updated=0 | Unchanged=1 | Rejected=1 | API Errors=1&quot;, StringComparison.Ordinal)]">
+        <If.Then>
+          <Sequence DisplayName="Assertion failed">
+            <Throw Exception="[New System.Exception(&quot;Reporting assertion failed: new audit line has incorrect Run ID or counters.&quot;)]"/>
+          </Sequence>
+        </If.Then>
+      </If>
+      <ui:LogMessage DisplayName="Log verified run 2" Level="Info" Message="[&quot;PASS | Run 2 | Details=5 | Summary=1 | Created=2 | Updated=0 | Unchanged=1 | Rejected=1 | API Errors=1 | Audit append verified&quot;]"/>
+    </Sequence>
+    <ui:LogMessage DisplayName="Final test result" Level="Info" Message="[&quot;TEST PASSED | Both reporting runs verified: full Details values, Summary counters, report replacement and persistent audit log.&quot;]"/>
   </Sequence>
 </Activity>

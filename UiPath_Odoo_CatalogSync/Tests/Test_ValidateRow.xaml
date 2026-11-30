@@ -1,4 +1,4 @@
-<Activity mc:Ignorable="sap sap2010" x:Class="Test_ValidateRow" VisualBasic.Settings="{x:Null}" sap2010:WorkflowViewState.IdRef="Test_ValidateRow_1" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+<Activity xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" mc:Ignorable="sap sap2010" x:Class="Test_ValidateRow" VisualBasic.Settings="{x:Null}" sap2010:WorkflowViewState.IdRef="Test_ValidateRow_1">
   <TextExpression.NamespacesForImplementation>
     <sco:Collection x:TypeArguments="x:String">
       <x:String>System.Activities</x:String>
@@ -96,20 +96,22 @@
     <Sequence.Variables>
       <Variable x:TypeArguments="x:Int32" Name="rejectedCount">
         <Variable.Default>
-          <VisualBasicValue x:TypeArguments="x:Int32" ExpressionText="0" />
+          <VisualBasicValue x:TypeArguments="x:Int32" ExpressionText="0"/>
         </Variable.Default>
       </Variable>
       <Variable x:TypeArguments="x:Int32" Name="validCount">
         <Variable.Default>
-          <VisualBasicValue x:TypeArguments="x:Int32" ExpressionText="0" />
+          <VisualBasicValue x:TypeArguments="x:Int32" ExpressionText="0"/>
         </Variable.Default>
       </Variable>
-      <Variable x:TypeArguments="x:Decimal" Name="productPrice" />
-      <Variable x:TypeArguments="x:String" Name="productName" />
-      <Variable x:TypeArguments="x:String" Name="productReference" />
-      <Variable x:TypeArguments="x:String" Name="validationMessage" />
-      <Variable x:TypeArguments="x:Boolean" Name="isValid" />
-      <Variable x:TypeArguments="sd:DataTable" Name="catalogue" />
+      <Variable x:TypeArguments="x:Decimal" Name="productPrice"/>
+      <Variable x:TypeArguments="x:String" Name="productName"/>
+      <Variable x:TypeArguments="x:String" Name="productReference"/>
+      <Variable x:TypeArguments="x:String" Name="validationMessage"/>
+      <Variable x:TypeArguments="x:Boolean" Name="isValid"/>
+      <Variable x:TypeArguments="sd:DataTable" Name="catalogue"/>
+      <Variable Name="expectedMessage" x:TypeArguments="x:String"/>
+      <Variable Name="rowIndex" x:TypeArguments="x:Int32"/>
     </Sequence.Variables>
     <sap:WorkflowViewStateService.ViewState>
       <scg:Dictionary x:TypeArguments="x:String, x:Object">
@@ -119,7 +121,7 @@
     <ui:ReadRange AddHeaders="True" DataTable="[catalogue]" DisplayName="Read Range Workbook" sap:VirtualizedContainerService.HintSize="486.4,226.4" sap2010:WorkflowViewState.IdRef="ReadRange_1" SheetName="Catalogue" WorkbookPath="Data\Input\catalogue_produits.xlsx">
       <ui:ReadRange.Range>
         <InArgument x:TypeArguments="x:String">
-          <Literal x:TypeArguments="x:String" Value="" />
+          <Literal x:TypeArguments="x:String" Value=""/>
         </InArgument>
       </ui:ReadRange.Range>
     </ui:ReadRange>
@@ -127,7 +129,7 @@
       <ui:ForEachRow.Body>
         <ActivityAction x:TypeArguments="sd:DataRow">
           <ActivityAction.Argument>
-            <DelegateInArgument x:TypeArguments="sd:DataRow" Name="CurrentRow" />
+            <DelegateInArgument x:TypeArguments="sd:DataRow" Name="CurrentRow"/>
           </ActivityAction.Argument>
           <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="484.8,1023.2" sap2010:WorkflowViewState.IdRef="Sequence_2">
             <sap:WorkflowViewStateService.ViewState>
@@ -146,6 +148,29 @@
                 <InArgument x:TypeArguments="sd:DataRow" x:Key="in_Row">[CurrentRow]</InArgument>
               </ui:InvokeWorkflowFile.Arguments>
             </ui:InvokeWorkflowFile>
+            <Assign DisplayName="Get catalogue row index">
+              <Assign.To>
+                <OutArgument x:TypeArguments="x:Int32">[rowIndex]</OutArgument>
+              </Assign.To>
+              <Assign.Value>
+                <InArgument x:TypeArguments="x:Int32">[catalogue.Rows.IndexOf(CurrentRow)]</InArgument>
+              </Assign.Value>
+            </Assign>
+            <Assign DisplayName="Expected rejection reason by catalogue row">
+              <Assign.To>
+                <OutArgument x:TypeArguments="x:String">[expectedMessage]</OutArgument>
+              </Assign.To>
+              <Assign.Value>
+                <InArgument x:TypeArguments="x:String">[If(rowIndex &lt; 12, String.Empty, If(rowIndex = 12, "Price cannot be negative", If(rowIndex = 13, "Missing product reference", "Duplicate product reference in catalogue")))]</InArgument>
+              </Assign.Value>
+            </Assign>
+            <If Condition="[isValid &lt;&gt; String.IsNullOrEmpty(expectedMessage) OrElse Not String.Equals(validationMessage, expectedMessage, StringComparison.Ordinal)]" DisplayName="Assert catalogue row validity and exact reason">
+              <If.Then>
+                <Sequence DisplayName="Assertion failed">
+                  <Throw Exception="[New System.Exception(&quot;Catalogue assertion failed at Excel row &quot; &amp; (rowIndex + 2).ToString() &amp; &quot; | Expected valid=&quot; &amp; String.IsNullOrEmpty(expectedMessage).ToString() &amp; &quot; | Actual valid=&quot; &amp; isValid.ToString() &amp; &quot; | Expected reason=&quot; &amp; expectedMessage &amp; &quot; | Actual reason=&quot; &amp; validationMessage)]"/>
+                </Sequence>
+              </If.Then>
+            </If>
             <If Condition="[isValid]" sap:VirtualizedContainerService.HintSize="451.2,621.6" sap2010:WorkflowViewState.IdRef="If_1">
               <If.Then>
                 <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="449.6,225.6" sap2010:WorkflowViewState.IdRef="Sequence_3">
@@ -183,12 +208,12 @@
                 </Sequence>
               </If.Else>
             </If>
-            <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="451.2,165.6" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[&quot;Reference: &quot; &amp; productReference &amp; &quot; | Name: &quot; &amp; productName &amp; &quot; | Price: &quot; &amp; productPrice.ToString(System.Globalization.CultureInfo.InvariantCulture) &amp; &quot; | Status: &quot; &amp; If(isValid, &quot;VALID&quot;, &quot;REJECTED&quot;) &amp; &quot; | Message: &quot; &amp; If(isValid, &quot;Validation passed&quot;, validationMessage)]" />
+            <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="451.2,165.6" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[&quot;Reference: &quot; &amp; productReference &amp; &quot; | Name: &quot; &amp; productName &amp; &quot; | Price: &quot; &amp; productPrice.ToString(System.Globalization.CultureInfo.InvariantCulture) &amp; &quot; | Status: &quot; &amp; If(isValid, &quot;VALID&quot;, &quot;REJECTED&quot;) &amp; &quot; | Message: &quot; &amp; If(isValid, &quot;Validation passed&quot;, validationMessage)]"/>
           </Sequence>
         </ActivityAction>
       </ui:ForEachRow.Body>
     </ui:ForEachRow>
-    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="486.4,174.4" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Info" Message="[&quot;VALIDATION SUMMARY | Total: &quot; &amp; catalogue.Rows.Count.ToString() &amp; &quot; | Valid: &quot; &amp; validCount.ToString() &amp; &quot; | Rejected: &quot; &amp; rejectedCount.ToString()]" />
+    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="486.4,174.4" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Info" Message="[&quot;VALIDATION SUMMARY | Total: &quot; &amp; catalogue.Rows.Count.ToString() &amp; &quot; | Valid: &quot; &amp; validCount.ToString() &amp; &quot; | Rejected: &quot; &amp; rejectedCount.ToString()]"/>
     <If Condition="[catalogue.Rows.Count &lt;&gt; 16 OrElse validCount &lt;&gt; 12 OrElse rejectedCount &lt;&gt; 4]" sap:VirtualizedContainerService.HintSize="486.4,560.8" sap2010:WorkflowViewState.IdRef="If_2">
       <If.Then>
         <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="449.6,173.6" sap2010:WorkflowViewState.IdRef="Sequence_5">
@@ -197,7 +222,7 @@
               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
             </scg:Dictionary>
           </sap:WorkflowViewStateService.ViewState>
-          <Throw Exception="[New System.Exception(&quot;Validation test failed: unexpected product counts.&quot;)]" sap:VirtualizedContainerService.HintSize="416,113.6" sap2010:WorkflowViewState.IdRef="Throw_1" />
+          <Throw Exception="[New System.Exception(&quot;Validation test failed: unexpected product counts.&quot;)]" sap:VirtualizedContainerService.HintSize="416,113.6" sap2010:WorkflowViewState.IdRef="Throw_1"/>
         </Sequence>
       </If.Then>
       <If.Else>
@@ -208,9 +233,305 @@
               <x:Boolean x:Key="IsPinned">False</x:Boolean>
             </scg:Dictionary>
           </sap:WorkflowViewStateService.ViewState>
-          <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="416,165.6" sap2010:WorkflowViewState.IdRef="LogMessage_3" Level="Info" Message="[&quot;TEST PASSED | All catalogue validation counts match expected results.&quot;]" />
+          <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="416,165.6" sap2010:WorkflowViewState.IdRef="LogMessage_3" Level="Info" Message="[&quot;CATALOGUE PASSED | 16 rows, counts and exact row-level reasons match.&quot;]"/>
         </Sequence>
       </If.Else>
     </If>
+    <Sequence DisplayName="Isolated validation cases">
+      <Sequence.Variables>
+        <Variable Name="fixture" x:TypeArguments="sd:DataTable"/>
+        <Variable Name="fixtureColumn" x:TypeArguments="sd:DataColumn"/>
+        <Variable Name="fixtureRow" x:TypeArguments="sd:DataRow"/>
+        <Variable Name="caseMessage" x:TypeArguments="x:String"/>
+        <Variable Name="caseLabel" x:TypeArguments="x:String"/>
+        <Variable Name="casePrice" x:TypeArguments="x:Decimal"/>
+        <Variable Name="casesPassed" x:TypeArguments="x:Int32"/>
+      </Sequence.Variables>
+      <Assign DisplayName="Create independent fixture">
+        <Assign.To>
+          <OutArgument x:TypeArguments="sd:DataTable">[fixture]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="sd:DataTable">[New System.Data.DataTable()]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <Assign DisplayName="Add fixture column Reference">
+        <Assign.To>
+          <OutArgument x:TypeArguments="sd:DataColumn">[fixtureColumn]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="sd:DataColumn">[fixture.Columns.Add("Reference", GetType(String))]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <Assign DisplayName="Add fixture column Name">
+        <Assign.To>
+          <OutArgument x:TypeArguments="sd:DataColumn">[fixtureColumn]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="sd:DataColumn">[fixture.Columns.Add("Name", GetType(String))]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <Assign DisplayName="Add fixture column Price">
+        <Assign.To>
+          <OutArgument x:TypeArguments="sd:DataColumn">[fixtureColumn]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="sd:DataColumn">[fixture.Columns.Add("Price", GetType(String))]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <Assign DisplayName="Add fixture column CaseLabel">
+        <Assign.To>
+          <OutArgument x:TypeArguments="sd:DataColumn">[fixtureColumn]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="sd:DataColumn">[fixture.Columns.Add("CaseLabel", GetType(String))]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <Assign DisplayName="Add fixture column ExpectedMessage">
+        <Assign.To>
+          <OutArgument x:TypeArguments="sd:DataColumn">[fixtureColumn]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="sd:DataColumn">[fixture.Columns.Add("ExpectedMessage", GetType(String))]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <Assign DisplayName="Add fixture column ExpectedPrice">
+        <Assign.To>
+          <OutArgument x:TypeArguments="sd:DataColumn">[fixtureColumn]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="sd:DataColumn">[fixture.Columns.Add("ExpectedPrice", GetType(Decimal))]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <Assign DisplayName="Fixture: Trimmed valid input">
+        <Assign.To>
+          <OutArgument x:TypeArguments="sd:DataRow">[fixtureRow]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="sd:DataRow">[fixture.Rows.Add(New Object() {"  TEST-OK  ", "  Sample  ", " 12.50 ", "Trimmed valid input", "", 12.50D})]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <Assign DisplayName="Fixture: Zero price">
+        <Assign.To>
+          <OutArgument x:TypeArguments="sd:DataRow">[fixtureRow]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="sd:DataRow">[fixture.Rows.Add(New Object() {"TEST-ZERO", "Free item", "0", "Zero price", "", 0D})]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <Assign DisplayName="Fixture: Comma decimal">
+        <Assign.To>
+          <OutArgument x:TypeArguments="sd:DataRow">[fixtureRow]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="sd:DataRow">[fixture.Rows.Add(New Object() {"TEST-COMMA", "Comma price", "49,95", "Comma decimal", "", 49.95D})]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <Assign DisplayName="Fixture: Missing reference">
+        <Assign.To>
+          <OutArgument x:TypeArguments="sd:DataRow">[fixtureRow]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="sd:DataRow">[fixture.Rows.Add(New Object() {"   ", "Named item", "10", "Missing reference", "Missing product reference", 10D})]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <Assign DisplayName="Fixture: Missing name">
+        <Assign.To>
+          <OutArgument x:TypeArguments="sd:DataRow">[fixtureRow]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="sd:DataRow">[fixture.Rows.Add(New Object() {"TEST-NONAME", "  ", "15", "Missing name", "Missing product name", 15D})]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <Assign DisplayName="Fixture: Non-numeric price">
+        <Assign.To>
+          <OutArgument x:TypeArguments="sd:DataRow">[fixtureRow]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="sd:DataRow">[fixture.Rows.Add(New Object() {"TEST-TEXT", "Text price", "abc", "Non-numeric price", "Price must be a valid numeric value", 0D})]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <Assign DisplayName="Fixture: Negative price">
+        <Assign.To>
+          <OutArgument x:TypeArguments="sd:DataRow">[fixtureRow]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="sd:DataRow">[fixture.Rows.Add(New Object() {"TEST-NEG", "Negative item", "-49", "Negative price", "Price cannot be negative", -49D})]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <Assign DisplayName="Fixture: Duplicate first">
+        <Assign.To>
+          <OutArgument x:TypeArguments="sd:DataRow">[fixtureRow]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="sd:DataRow">[fixture.Rows.Add(New Object() {"TEST-DUP", "First item", "10", "Duplicate first", "Duplicate product reference in catalogue", 10D})]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <Assign DisplayName="Fixture: Duplicate second, case and spaces">
+        <Assign.To>
+          <OutArgument x:TypeArguments="sd:DataRow">[fixtureRow]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="sd:DataRow">[fixture.Rows.Add(New Object() {"  test-dup  ", "Second item", "20", "Duplicate second, case and spaces", "Duplicate product reference in catalogue", 20D})]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <Assign DisplayName="Fixture: Priority: missing reference before name and price">
+        <Assign.To>
+          <OutArgument x:TypeArguments="sd:DataRow">[fixtureRow]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="sd:DataRow">[fixture.Rows.Add(New Object() {"", "", "bad", "Priority: missing reference before name and price", "Missing product reference", 0D})]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <Assign DisplayName="Fixture: Priority: missing name before invalid price">
+        <Assign.To>
+          <OutArgument x:TypeArguments="sd:DataRow">[fixtureRow]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="sd:DataRow">[fixture.Rows.Add(New Object() {"TEST-PRIORITY-NAME", "", "bad", "Priority: missing name before invalid price", "Missing product name", 0D})]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <Assign DisplayName="Fixture: Priority: invalid price before duplicate">
+        <Assign.To>
+          <OutArgument x:TypeArguments="sd:DataRow">[fixtureRow]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="sd:DataRow">[fixture.Rows.Add(New Object() {"TEST-PARSE-DUP", "Invalid duplicate", "bad", "Priority: invalid price before duplicate", "Price must be a valid numeric value", 0D})]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <Assign DisplayName="Fixture: Duplicate partner for invalid price">
+        <Assign.To>
+          <OutArgument x:TypeArguments="sd:DataRow">[fixtureRow]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="sd:DataRow">[fixture.Rows.Add(New Object() {"TEST-PARSE-DUP", "Valid duplicate", "25", "Duplicate partner for invalid price", "Duplicate product reference in catalogue", 25D})]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <Assign DisplayName="Fixture: Priority: negative price before duplicate">
+        <Assign.To>
+          <OutArgument x:TypeArguments="sd:DataRow">[fixtureRow]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="sd:DataRow">[fixture.Rows.Add(New Object() {"TEST-NEG-DUP", "Negative duplicate", "-5", "Priority: negative price before duplicate", "Price cannot be negative", -5D})]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <Assign DisplayName="Fixture: Duplicate partner for negative price">
+        <Assign.To>
+          <OutArgument x:TypeArguments="sd:DataRow">[fixtureRow]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="sd:DataRow">[fixture.Rows.Add(New Object() {"TEST-NEG-DUP", "Valid duplicate", "30", "Duplicate partner for negative price", "Duplicate product reference in catalogue", 30D})]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <Assign DisplayName="Fixture: Empty price">
+        <Assign.To>
+          <OutArgument x:TypeArguments="sd:DataRow">[fixtureRow]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="sd:DataRow">[fixture.Rows.Add(New Object() {"TEST-EMPTY-PRICE", "Empty price item", "", "Empty price", "Price must be a valid numeric value", 0D})]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <Assign DisplayName="Fixture: Priority: missing name before negative price">
+        <Assign.To>
+          <OutArgument x:TypeArguments="sd:DataRow">[fixtureRow]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="sd:DataRow">[fixture.Rows.Add(New Object() {"TEST-NAME-NEG", "", "-3", "Priority: missing name before negative price", "Missing product name", -3D})]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <Assign DisplayName="Fixture: DBNull reference">
+        <Assign.To>
+          <OutArgument x:TypeArguments="sd:DataRow">[fixtureRow]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="sd:DataRow">[fixture.Rows.Add(New Object() {System.DBNull.Value, "Null reference", "8", "DBNull reference", "Missing product reference", 8D})]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <Assign DisplayName="Initialize assertion count">
+        <Assign.To>
+          <OutArgument x:TypeArguments="x:Int32">[casesPassed]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="x:Int32">[0]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <ui:ForEachRow ColumnNames="{x:Null}" CurrentIndex="{x:Null}" DataTable="[fixture]" DisplayName="Assert each isolated case">
+        <ui:ForEachRow.Body>
+          <ActivityAction x:TypeArguments="sd:DataRow">
+            <ActivityAction.Argument>
+              <DelegateInArgument x:TypeArguments="sd:DataRow" Name="CaseRow"/>
+            </ActivityAction.Argument>
+            <Sequence DisplayName="Execute and assert case">
+              <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Validate_Row - Invoke Workflow File (Workflows\Validate_Row.xaml)" UnSafe="False" WorkflowFileName="Workflows\Validate_Row.xaml">
+                <ui:InvokeWorkflowFile.Arguments>
+                  <OutArgument x:TypeArguments="x:Decimal" x:Key="out_Price">[productPrice]</OutArgument>
+                  <OutArgument x:TypeArguments="x:String" x:Key="out_Name">[productName]</OutArgument>
+                  <OutArgument x:TypeArguments="x:String" x:Key="out_Reference">[productReference]</OutArgument>
+                  <OutArgument x:TypeArguments="x:String" x:Key="out_Message">[validationMessage]</OutArgument>
+                  <OutArgument x:TypeArguments="x:Boolean" x:Key="out_IsValid">[isValid]</OutArgument>
+                  <InArgument x:TypeArguments="sd:DataTable" x:Key="in_Catalogue">[fixture]</InArgument>
+                  <InArgument x:TypeArguments="sd:DataRow" x:Key="in_Row">[CaseRow]</InArgument>
+                </ui:InvokeWorkflowFile.Arguments>
+              </ui:InvokeWorkflowFile>
+              <Assign DisplayName="Get case name">
+                <Assign.To>
+                  <OutArgument x:TypeArguments="x:String">[caseLabel]</OutArgument>
+                </Assign.To>
+                <Assign.Value>
+                  <InArgument x:TypeArguments="x:String">[Convert.ToString(CaseRow("CaseLabel"))]</InArgument>
+                </Assign.Value>
+              </Assign>
+              <Assign DisplayName="Get expected message">
+                <Assign.To>
+                  <OutArgument x:TypeArguments="x:String">[caseMessage]</OutArgument>
+                </Assign.To>
+                <Assign.Value>
+                  <InArgument x:TypeArguments="x:String">[Convert.ToString(CaseRow("ExpectedMessage"))]</InArgument>
+                </Assign.Value>
+              </Assign>
+              <Assign DisplayName="Get expected price">
+                <Assign.To>
+                  <OutArgument x:TypeArguments="x:Decimal">[casePrice]</OutArgument>
+                </Assign.To>
+                <Assign.Value>
+                  <InArgument x:TypeArguments="x:Decimal">[CDec(CaseRow("ExpectedPrice"))]</InArgument>
+                </Assign.Value>
+              </Assign>
+              <If Condition="[isValid &lt;&gt; String.IsNullOrEmpty(caseMessage) OrElse Not String.Equals(validationMessage, caseMessage, StringComparison.Ordinal)]" DisplayName="Assert validity and exact rejection reason">
+                <If.Then>
+                  <Sequence DisplayName="Assertion failed">
+                    <Throw Exception="[New System.Exception(&quot;Assertion failed | &quot; &amp; caseLabel &amp; &quot; | Expected valid=&quot; &amp; String.IsNullOrEmpty(caseMessage).ToString() &amp; &quot; | Actual valid=&quot; &amp; isValid.ToString() &amp; &quot; | Expected reason=&quot; &amp; caseMessage &amp; &quot; | Actual reason=&quot; &amp; validationMessage)]"/>
+                  </Sequence>
+                </If.Then>
+              </If>
+              <If Condition="[Not String.Equals(productReference, Convert.ToString(CaseRow(&quot;Reference&quot;)).Trim(), StringComparison.Ordinal) OrElse Not String.Equals(productName, Convert.ToString(CaseRow(&quot;Name&quot;)).Trim(), StringComparison.Ordinal) OrElse productPrice &lt;&gt; casePrice]" DisplayName="Assert normalized outputs and parsed price">
+                <If.Then>
+                  <Sequence DisplayName="Assertion failed">
+                    <Throw Exception="[New System.Exception(&quot;Assertion failed | &quot; &amp; caseLabel &amp; &quot; | Unexpected normalized reference, name or parsed price | Expected price=&quot; &amp; casePrice.ToString(System.Globalization.CultureInfo.InvariantCulture) &amp; &quot; | Actual price=&quot; &amp; productPrice.ToString(System.Globalization.CultureInfo.InvariantCulture))]"/>
+                  </Sequence>
+                </If.Then>
+              </If>
+              <Assign DisplayName="Count successful case">
+                <Assign.To>
+                  <OutArgument x:TypeArguments="x:Int32">[casesPassed]</OutArgument>
+                </Assign.To>
+                <Assign.Value>
+                  <InArgument x:TypeArguments="x:Int32">[casesPassed + 1]</InArgument>
+                </Assign.Value>
+              </Assign>
+              <ui:LogMessage DisplayName="Log verified case" Level="Info" Message="[&quot;PASS | &quot; &amp; caseLabel &amp; &quot; | &quot; &amp; If(isValid, &quot;VALID&quot;, validationMessage)]"/>
+            </Sequence>
+          </ActivityAction>
+        </ui:ForEachRow.Body>
+      </ui:ForEachRow>
+      <If Condition="[casesPassed &lt;&gt; 18 OrElse fixture.Rows.Count &lt;&gt; 18]" DisplayName="Assert isolated case count">
+        <If.Then>
+          <Sequence DisplayName="Assertion failed">
+            <Throw Exception="[New System.Exception(&quot;Isolated validation suite did not execute all expected cases.&quot;)]"/>
+          </Sequence>
+        </If.Then>
+      </If>
+      <ui:LogMessage DisplayName="Final validation test result" Level="Info" Message="[&quot;TEST PASSED | 16 catalogue rows and &quot; &amp; casesPassed.ToString() &amp; &quot; isolated validation cases verified.&quot;]"/>
+    </Sequence>
   </Sequence>
 </Activity>

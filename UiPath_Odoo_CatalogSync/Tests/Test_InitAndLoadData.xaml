@@ -1,0 +1,1657 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="Test_InitAndLoadData" VisualBasic.Settings="{x:Null}" sap2010:WorkflowViewState.IdRef="ActivityBuilder_1" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>UiPath.Platform.ResourceHandling</x:String>
+      <x:String>System.ComponentModel</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>System.Xml.Serialization</x:String>
+      <x:String>UiPath.Excel</x:String>
+      <x:String>UiPath.Excel.Activities</x:String>
+      <x:String>System.Linq.Expressions</x:String>
+      <x:String>System.Numerics</x:String>
+      <x:String>System.Text.Json</x:String>
+      <x:String>System.Text</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Drawing.Primitives</AssemblyReference>
+      <AssemblyReference>System.Drawing.Common</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>System.Net.Mail</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>System.Reflection.DispatchProxy</AssemblyReference>
+      <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+      <AssemblyReference>System.Reflection.TypeExtensions</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.EventBasedAsync</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>System.Private.Xml</AssemblyReference>
+      <AssemblyReference>UiPath.Excel</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>System.Data.SqlClient</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+      <AssemblyReference>NPOI.Core</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
+      <AssemblyReference>System.Runtime.Numerics</AssemblyReference>
+      <AssemblyReference>System.IO.FileSystem.AccessControl</AssemblyReference>
+      <AssemblyReference>System.IO.FileSystem.DriveInfo</AssemblyReference>
+      <AssemblyReference>System.IO.FileSystem.Watcher</AssemblyReference>
+      <AssemblyReference>System.IO.Packaging</AssemblyReference>
+      <AssemblyReference>System.Text.Json</AssemblyReference>
+      <AssemblyReference>System.Text.Encoding.CodePages</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="Test_InitAndLoadData" sap:VirtualizedContainerService.HintSize="897.2,8573.6" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="x:String" Name="tempDir" />
+      <Variable x:TypeArguments="x:String" Name="validPath" />
+      <Variable x:TypeArguments="x:String" Name="brokenPath" />
+      <Variable x:TypeArguments="x:String" Name="emptyPath" />
+      <Variable x:TypeArguments="x:String" Name="logPath" />
+      <Variable x:TypeArguments="x:String" Name="configPath" />
+      <Variable x:TypeArguments="x:String" Name="caseConfig" />
+      <Variable x:TypeArguments="x:String" Name="caseCatalogue" />
+      <Variable x:TypeArguments="x:String" Name="caseLog" />
+      <Variable x:TypeArguments="x:String" Name="runId" />
+      <Variable x:TypeArguments="x:String" Name="firstRunId" />
+      <Variable x:TypeArguments="x:String" Name="actualLogPath" />
+      <Variable x:TypeArguments="sd:DataTable" Name="catalogue" />
+      <Variable x:TypeArguments="sd:DataTable" Name="results" />
+      <Variable x:TypeArguments="scg:Dictionary(x:String, x:String)" Name="config" />
+      <Variable x:TypeArguments="sd:DataTable" Name="brokenTable" />
+      <Variable x:TypeArguments="sd:DataTable" Name="headerTable" />
+      <Variable x:TypeArguments="x:Boolean" Name="caught" />
+      <Variable x:TypeArguments="x:String" Name="auditBefore" />
+    </Sequence.Variables>
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <Assign DisplayName="Set tempDir" sap:VirtualizedContainerService.HintSize="649.6,174.4" sap2010:WorkflowViewState.IdRef="Assign_1">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[tempDir]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">[System.IO.Directory.CreateDirectory(System.IO.Path.Combine(System.IO.Path.GetTempPath(), "UiPath_InitTests_" &amp; Guid.NewGuid().ToString("N"))).FullName]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="Set validPath" sap:VirtualizedContainerService.HintSize="649.6,174.4" sap2010:WorkflowViewState.IdRef="Assign_2">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[validPath]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">["Data\Input\catalogue_produits.xlsx"]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="Set brokenPath" sap:VirtualizedContainerService.HintSize="649.6,174.4" sap2010:WorkflowViewState.IdRef="Assign_3">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[brokenPath]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">[System.IO.Path.Combine(tempDir, "missing_price.xlsx")]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="Set emptyPath" sap:VirtualizedContainerService.HintSize="649.6,174.4" sap2010:WorkflowViewState.IdRef="Assign_4">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[emptyPath]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">[System.IO.Path.Combine(tempDir, "empty_catalogue.xlsx")]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="Set logPath" sap:VirtualizedContainerService.HintSize="649.6,174.4" sap2010:WorkflowViewState.IdRef="Assign_5">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[logPath]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">[System.IO.Path.Combine(tempDir, "test_init_log.txt")]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="Set configPath" sap:VirtualizedContainerService.HintSize="649.6,174.4" sap2010:WorkflowViewState.IdRef="Assign_6">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[configPath]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">[System.IO.Path.Combine(tempDir, "valid.json")]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <ui:ReadRange AddHeaders="True" DataTable="[catalogue]" DisplayName="Read original catalogue (read only)" sap:VirtualizedContainerService.HintSize="649.6,226.4" sap2010:WorkflowViewState.IdRef="ReadRange_1" SheetName="Catalogue" WorkbookPath="[validPath]">
+      <ui:ReadRange.Range>
+        <InArgument x:TypeArguments="x:String">
+          <Literal x:TypeArguments="x:String" Value="" />
+        </InArgument>
+      </ui:ReadRange.Range>
+    </ui:ReadRange>
+    <If Condition="[Not (catalogue.Rows.Count = 16 AndAlso catalogue.Columns.Count = 3)]" DisplayName="Assert original fixture has 16 rows and 3 columns" sap:VirtualizedContainerService.HintSize="649.6,182.4" sap2010:WorkflowViewState.IdRef="If_1">
+      <If.Then>
+        <Sequence DisplayName="Then" sap2010:WorkflowViewState.IdRef="Sequence_2">
+          <Throw Exception="[New System.Exception(&quot;ASSERT FAILED | original fixture has 16 rows and 3 columns&quot;)]" sap2010:WorkflowViewState.IdRef="Throw_1" />
+        </Sequence>
+      </If.Then>
+    </If>
+    <Assign DisplayName="Set brokenTable" sap:VirtualizedContainerService.HintSize="649.6,174.4" sap2010:WorkflowViewState.IdRef="Assign_7">
+      <Assign.To>
+        <OutArgument x:TypeArguments="sd:DataTable">[brokenTable]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="sd:DataTable">[catalogue.DefaultView.ToTable(False, "Reference", "Name")]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <ui:WriteRange DataTable="[brokenTable]" DisplayName="Create isolated Excel fixture" sap:VirtualizedContainerService.HintSize="649.6,278.4" sap2010:WorkflowViewState.IdRef="WriteRange_1" SheetName="Catalogue" StartingCell="A1" WorkbookPath="[brokenPath]" />
+    <ui:BuildDataTable DataTable="[headerTable]" DisplayName="Build header-only Excel fixture" sap:VirtualizedContainerService.HintSize="649.6,92" sap2010:WorkflowViewState.IdRef="BuildDataTable_1" TableInfo="&lt;NewDataSet&gt;&lt;xs:schema id=&quot;NewDataSet&quot; xmlns=&quot;&quot; xmlns:xs=&quot;http://www.w3.org/2001/XMLSchema&quot; xmlns:msdata=&quot;urn:schemas-microsoft-com:xml-msdata&quot;&gt;&lt;xs:element name=&quot;NewDataSet&quot; msdata:IsDataSet=&quot;true&quot; msdata:MainDataTable=&quot;TableName&quot; msdata:UseCurrentLocale=&quot;true&quot;&gt;&lt;xs:complexType&gt;&lt;xs:choice minOccurs=&quot;0&quot; maxOccurs=&quot;unbounded&quot;&gt;&lt;xs:element name=&quot;TableName&quot;&gt;&lt;xs:complexType&gt;&lt;xs:sequence&gt;&lt;xs:element name=&quot;Reference&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&lt;xs:element name=&quot;Name&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&lt;xs:element name=&quot;Price&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&lt;/xs:sequence&gt;&lt;/xs:complexType&gt;&lt;/xs:element&gt;&lt;/xs:choice&gt;&lt;/xs:complexType&gt;&lt;/xs:element&gt;&lt;/xs:schema&gt;&lt;/NewDataSet&gt;" />
+    <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[New Object() {&quot;Reference&quot;, &quot;Name&quot;, &quot;Price&quot;}]" DataTable="[headerTable]" DisplayName="Add header values only" sap:VirtualizedContainerService.HintSize="649.6,220" sap2010:WorkflowViewState.IdRef="AddDataRow_1" />
+    <ui:WriteRange AddHeaders="False" DataTable="[headerTable]" DisplayName="Create isolated Excel fixture" sap:VirtualizedContainerService.HintSize="649.6,278.4" sap2010:WorkflowViewState.IdRef="WriteRange_2" SheetName="Catalogue" StartingCell="A1" WorkbookPath="[emptyPath]" />
+    <ui:ReadRange AddHeaders="True" DataTable="[catalogue]" DisplayName="Read original catalogue (read only)" sap:VirtualizedContainerService.HintSize="649.6,226.4" sap2010:WorkflowViewState.IdRef="ReadRange_2" SheetName="Catalogue" WorkbookPath="[brokenPath]">
+      <ui:ReadRange.Range>
+        <InArgument x:TypeArguments="x:String">
+          <Literal x:TypeArguments="x:String" Value="" />
+        </InArgument>
+      </ui:ReadRange.Range>
+    </ui:ReadRange>
+    <If Condition="[Not (catalogue.Rows.Count = 16 AndAlso catalogue.Columns.Contains(&quot;Reference&quot;) AndAlso catalogue.Columns.Contains(&quot;Name&quot;) AndAlso Not catalogue.Columns.Contains(&quot;Price&quot;))]" DisplayName="Assert broken fixture truly lacks Price" sap:VirtualizedContainerService.HintSize="649.6,182.4" sap2010:WorkflowViewState.IdRef="If_2">
+      <If.Then>
+        <Sequence DisplayName="Then" sap2010:WorkflowViewState.IdRef="Sequence_3">
+          <Throw Exception="[New System.Exception(&quot;ASSERT FAILED | broken fixture truly lacks Price&quot;)]" sap2010:WorkflowViewState.IdRef="Throw_2" />
+        </Sequence>
+      </If.Then>
+    </If>
+    <ui:ReadRange AddHeaders="True" DataTable="[catalogue]" DisplayName="Read original catalogue (read only)" sap:VirtualizedContainerService.HintSize="649.6,226.4" sap2010:WorkflowViewState.IdRef="ReadRange_3" SheetName="Catalogue" WorkbookPath="[emptyPath]">
+      <ui:ReadRange.Range>
+        <InArgument x:TypeArguments="x:String">
+          <Literal x:TypeArguments="x:String" Value="" />
+        </InArgument>
+      </ui:ReadRange.Range>
+    </ui:ReadRange>
+    <If Condition="[Not (catalogue.Rows.Count = 0 AndAlso catalogue.Columns.Contains(&quot;Reference&quot;) AndAlso catalogue.Columns.Contains(&quot;Name&quot;) AndAlso catalogue.Columns.Contains(&quot;Price&quot;))]" DisplayName="Assert empty fixture has headers but no rows" sap:VirtualizedContainerService.HintSize="649.6,182.4" sap2010:WorkflowViewState.IdRef="If_3">
+      <If.Then>
+        <Sequence DisplayName="Then" sap2010:WorkflowViewState.IdRef="Sequence_4">
+          <Throw Exception="[New System.Exception(&quot;ASSERT FAILED | empty fixture has headers but no rows&quot;)]" sap2010:WorkflowViewState.IdRef="Throw_3" />
+        </Sequence>
+      </If.Then>
+    </If>
+    <ui:AppendLine File="{x:Null}" DisplayName="Create synthetic configuration fixture" FileName="[configPath]" sap:VirtualizedContainerService.HintSize="649.6,166.4" sap2010:WorkflowViewState.IdRef="AppendLine_1" Text="[&quot;{&quot;&quot;OdooUrl&quot;&quot;:&quot;&quot;http://localhost:8069&quot;&quot;,&quot;&quot;OdooDb&quot;&quot;:&quot;&quot;fixture_db&quot;&quot;,&quot;&quot;OdooUser&quot;&quot;:&quot;&quot;fixture_user&quot;&quot;,&quot;&quot;OdooPassword&quot;&quot;:&quot;&quot;fixture_value_not_a_secret&quot;&quot;}&quot;]" UseDefaultEncoding="False" />
+    <Sequence DisplayName="Positive run 1" sap:VirtualizedContainerService.HintSize="649.6,392" sap2010:WorkflowViewState.IdRef="Sequence_13">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+      <Assign DisplayName="Set caseCatalogue" sap2010:WorkflowViewState.IdRef="Assign_8">
+        <Assign.To>
+          <OutArgument x:TypeArguments="x:String">[caseCatalogue]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="x:String">[validPath]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <Assign DisplayName="Set caseConfig" sap2010:WorkflowViewState.IdRef="Assign_9">
+        <Assign.To>
+          <OutArgument x:TypeArguments="x:String">[caseConfig]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="x:String">[configPath]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <Assign DisplayName="Set caseLog" sap2010:WorkflowViewState.IdRef="Assign_10">
+        <Assign.To>
+          <OutArgument x:TypeArguments="x:String">[caseLog]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="x:String">[logPath]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <Assign DisplayName="Set auditBefore" sap2010:WorkflowViewState.IdRef="Assign_11">
+        <Assign.To>
+          <OutArgument x:TypeArguments="x:String">[auditBefore]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="x:String">[If(System.IO.File.Exists(logPath), System.IO.File.ReadAllText(logPath), String.Empty)]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Invoke actual Init_And_LoadData workflow" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_1" UnSafe="False" WorkflowFileName="Workflows\Init_And_LoadData.xaml">
+        <ui:InvokeWorkflowFile.Arguments>
+          <OutArgument x:TypeArguments="x:String" x:Key="out_RunId">[runId]</OutArgument>
+          <OutArgument x:TypeArguments="x:String" x:Key="out_LogPath">[actualLogPath]</OutArgument>
+          <OutArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="out_Config">[config]</OutArgument>
+          <OutArgument x:TypeArguments="sd:DataTable" x:Key="out_Results">[results]</OutArgument>
+          <OutArgument x:TypeArguments="sd:DataTable" x:Key="out_Catalogue">[catalogue]</OutArgument>
+          <InArgument x:TypeArguments="x:String" x:Key="in_InputPath">[caseCatalogue]</InArgument>
+          <InArgument x:TypeArguments="x:String" x:Key="in_ConfigPath">[caseConfig]</InArgument>
+          <InArgument x:TypeArguments="x:String" x:Key="in_LogPath">[caseLog]</InArgument>
+        </ui:InvokeWorkflowFile.Arguments>
+      </ui:InvokeWorkflowFile>
+      <If Condition="[Not (catalogue IsNot Nothing AndAlso catalogue.Rows.Count = 16 AndAlso catalogue.Columns.Count = 3 AndAlso catalogue.Columns(0).ColumnName = &quot;Reference&quot; AndAlso catalogue.Columns(1).ColumnName = &quot;Name&quot; AndAlso catalogue.Columns(2).ColumnName = &quot;Price&quot;)]" DisplayName="Assert run 1: catalogue schema and rows" sap2010:WorkflowViewState.IdRef="If_4">
+        <If.Then>
+          <Sequence sap2010:WorkflowViewState.IdRef="Sequence_5">
+            <Throw Exception="[New System.Exception(&quot;ASSERT FAILED | run 1: catalogue schema and rows&quot;)]" sap2010:WorkflowViewState.IdRef="Throw_4" />
+          </Sequence>
+        </If.Then>
+      </If>
+      <If Condition="[Not (results IsNot Nothing AndAlso results.Rows.Count = 0 AndAlso results.Columns.Count = 9)]" DisplayName="Assert run 1: empty results table dimensions" sap2010:WorkflowViewState.IdRef="If_5">
+        <If.Then>
+          <Sequence sap2010:WorkflowViewState.IdRef="Sequence_6">
+            <Throw Exception="[New System.Exception(&quot;ASSERT FAILED | run 1: empty results table dimensions&quot;)]" sap2010:WorkflowViewState.IdRef="Throw_5" />
+          </Sequence>
+        </If.Then>
+      </If>
+      <If Condition="[Not (results.Columns(0).ColumnName = &quot;RunId&quot; AndAlso results.Columns(0).DataType Is GetType(String) AndAlso results.Columns(1).ColumnName = &quot;RowNumber&quot; AndAlso results.Columns(1).DataType Is GetType(Int32) AndAlso results.Columns(2).ColumnName = &quot;Reference&quot; AndAlso results.Columns(2).DataType Is GetType(String) AndAlso results.Columns(3).ColumnName = &quot;Name&quot; AndAlso results.Columns(3).DataType Is GetType(String) AndAlso results.Columns(4).ColumnName = &quot;Price&quot; AndAlso results.Columns(4).DataType Is GetType(String) AndAlso results.Columns(5).ColumnName = &quot;Status&quot; AndAlso results.Columns(5).DataType Is GetType(String) AndAlso results.Columns(6).ColumnName = &quot;Message&quot; AndAlso results.Columns(6).DataType Is GetType(String) AndAlso results.Columns(7).ColumnName = &quot;OdooId&quot; AndAlso results.Columns(7).DataType Is GetType(String) AndAlso results.Columns(8).ColumnName = &quot;ProcessedAt&quot; AndAlso results.Columns(8).DataType Is GetType(String))]" DisplayName="Assert run 1: exact results column names, order and types" sap2010:WorkflowViewState.IdRef="If_6">
+        <If.Then>
+          <Sequence sap2010:WorkflowViewState.IdRef="Sequence_7">
+            <Throw Exception="[New System.Exception(&quot;ASSERT FAILED | run 1: exact results column names, order and types&quot;)]" sap2010:WorkflowViewState.IdRef="Throw_6" />
+          </Sequence>
+        </If.Then>
+      </If>
+      <If Condition="[Not (config IsNot Nothing AndAlso config.Count = 4 AndAlso config.ContainsKey(&quot;OdooUrl&quot;) AndAlso config(&quot;OdooUrl&quot;) = &quot;http://localhost:8069&quot; AndAlso config.ContainsKey(&quot;OdooDb&quot;) AndAlso config(&quot;OdooDb&quot;) = &quot;fixture_db&quot; AndAlso config.ContainsKey(&quot;OdooUser&quot;) AndAlso config(&quot;OdooUser&quot;) = &quot;fixture_user&quot; AndAlso config.ContainsKey(&quot;OdooPassword&quot;) AndAlso config(&quot;OdooPassword&quot;) = &quot;fixture_value_not_a_secret&quot;)]" DisplayName="Assert run 1: configuration values loaded" sap2010:WorkflowViewState.IdRef="If_7">
+        <If.Then>
+          <Sequence sap2010:WorkflowViewState.IdRef="Sequence_8">
+            <Throw Exception="[New System.Exception(&quot;ASSERT FAILED | run 1: configuration values loaded&quot;)]" sap2010:WorkflowViewState.IdRef="Throw_7" />
+          </Sequence>
+        </If.Then>
+      </If>
+      <If Condition="[Not (Not String.IsNullOrWhiteSpace(runId) AndAlso runId.Length = 24)]" DisplayName="Assert run 1: Run ID format length" sap2010:WorkflowViewState.IdRef="If_8">
+        <If.Then>
+          <Sequence sap2010:WorkflowViewState.IdRef="Sequence_9">
+            <Throw Exception="[New System.Exception(&quot;ASSERT FAILED | run 1: Run ID format length&quot;)]" sap2010:WorkflowViewState.IdRef="Throw_8" />
+          </Sequence>
+        </If.Then>
+      </If>
+      <If Condition="[Not (actualLogPath = logPath AndAlso System.IO.File.Exists(logPath))]" DisplayName="Assert run 1: isolated audit path and file" sap2010:WorkflowViewState.IdRef="If_9">
+        <If.Then>
+          <Sequence sap2010:WorkflowViewState.IdRef="Sequence_10">
+            <Throw Exception="[New System.Exception(&quot;ASSERT FAILED | run 1: isolated audit path and file&quot;)]" sap2010:WorkflowViewState.IdRef="Throw_9" />
+          </Sequence>
+        </If.Then>
+      </If>
+      <If Condition="[Not (System.IO.File.ReadAllText(logPath).StartsWith(auditBefore, StringComparison.Ordinal) AndAlso System.IO.File.ReadAllLines(logPath).Length = 1)]" DisplayName="Assert run 1: audit append and preservation" sap2010:WorkflowViewState.IdRef="If_10">
+        <If.Then>
+          <Sequence sap2010:WorkflowViewState.IdRef="Sequence_11">
+            <Throw Exception="[New System.Exception(&quot;ASSERT FAILED | run 1: audit append and preservation&quot;)]" sap2010:WorkflowViewState.IdRef="Throw_10" />
+          </Sequence>
+        </If.Then>
+      </If>
+      <If Condition="[Not (System.IO.File.ReadAllLines(logPath).Last().EndsWith(&quot; UTC | INFO | RUN_ID=&quot; &amp; runId &amp; &quot; | INITIALIZATION | Products loaded=16&quot;, StringComparison.Ordinal))]" DisplayName="Assert run 1: exact audit entry" sap2010:WorkflowViewState.IdRef="If_11">
+        <If.Then>
+          <Sequence sap2010:WorkflowViewState.IdRef="Sequence_12">
+            <Throw Exception="[New System.Exception(&quot;ASSERT FAILED | run 1: exact audit entry&quot;)]" sap2010:WorkflowViewState.IdRef="Throw_11" />
+          </Sequence>
+        </If.Then>
+      </If>
+      <Assign DisplayName="Set firstRunId" sap2010:WorkflowViewState.IdRef="Assign_12">
+        <Assign.To>
+          <OutArgument x:TypeArguments="x:String">[firstRunId]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="x:String">[runId]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <ui:LogMessage DisplayName="Test evidence" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[&quot;PASS | Valid initialization run 1 | Catalogue=16 | Results=0x9 | Config and audit verified&quot;]" />
+    </Sequence>
+    <Sequence DisplayName="Positive run 2" sap:VirtualizedContainerService.HintSize="649.6,2983.2" sap2010:WorkflowViewState.IdRef="Sequence_23">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+      <Assign DisplayName="Set caseCatalogue" sap2010:WorkflowViewState.IdRef="Assign_13">
+        <Assign.To>
+          <OutArgument x:TypeArguments="x:String">[caseCatalogue]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="x:String">[validPath]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <Assign DisplayName="Set caseConfig" sap2010:WorkflowViewState.IdRef="Assign_14">
+        <Assign.To>
+          <OutArgument x:TypeArguments="x:String">[caseConfig]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="x:String">[configPath]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <Assign DisplayName="Set caseLog" sap2010:WorkflowViewState.IdRef="Assign_15">
+        <Assign.To>
+          <OutArgument x:TypeArguments="x:String">[caseLog]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="x:String">[logPath]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <Assign DisplayName="Set auditBefore" sap2010:WorkflowViewState.IdRef="Assign_16">
+        <Assign.To>
+          <OutArgument x:TypeArguments="x:String">[auditBefore]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="x:String">[If(System.IO.File.Exists(logPath), System.IO.File.ReadAllText(logPath), String.Empty)]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Invoke actual Init_And_LoadData workflow" sap:VirtualizedContainerService.HintSize="616,176" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_2" UnSafe="False" WorkflowFileName="Workflows\Init_And_LoadData.xaml">
+        <ui:InvokeWorkflowFile.Arguments>
+          <OutArgument x:TypeArguments="x:String" x:Key="out_RunId">[runId]</OutArgument>
+          <OutArgument x:TypeArguments="x:String" x:Key="out_LogPath">[actualLogPath]</OutArgument>
+          <OutArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="out_Config">[config]</OutArgument>
+          <OutArgument x:TypeArguments="sd:DataTable" x:Key="out_Results">[results]</OutArgument>
+          <OutArgument x:TypeArguments="sd:DataTable" x:Key="out_Catalogue">[catalogue]</OutArgument>
+          <InArgument x:TypeArguments="x:String" x:Key="in_InputPath">[caseCatalogue]</InArgument>
+          <InArgument x:TypeArguments="x:String" x:Key="in_ConfigPath">[caseConfig]</InArgument>
+          <InArgument x:TypeArguments="x:String" x:Key="in_LogPath">[caseLog]</InArgument>
+        </ui:InvokeWorkflowFile.Arguments>
+      </ui:InvokeWorkflowFile>
+      <If Condition="[Not (catalogue IsNot Nothing AndAlso catalogue.Rows.Count = 16 AndAlso catalogue.Columns.Count = 3 AndAlso catalogue.Columns(0).ColumnName = &quot;Reference&quot; AndAlso catalogue.Columns(1).ColumnName = &quot;Name&quot; AndAlso catalogue.Columns(2).ColumnName = &quot;Price&quot;)]" DisplayName="Assert run 2: catalogue schema and rows" sap:VirtualizedContainerService.HintSize="616,336" sap2010:WorkflowViewState.IdRef="If_12">
+        <If.Then>
+          <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="449.6,173.6" sap2010:WorkflowViewState.IdRef="Sequence_14">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+            <Throw Exception="[New System.Exception(&quot;ASSERT FAILED | run 2: catalogue schema and rows&quot;)]" sap:VirtualizedContainerService.HintSize="416,113.6" sap2010:WorkflowViewState.IdRef="Throw_12" />
+          </Sequence>
+        </If.Then>
+      </If>
+      <If Condition="[Not (results IsNot Nothing AndAlso results.Rows.Count = 0 AndAlso results.Columns.Count = 9)]" DisplayName="Assert run 2: empty results table dimensions" sap:VirtualizedContainerService.HintSize="616,242.4" sap2010:WorkflowViewState.IdRef="If_13">
+        <If.Then>
+          <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="449.6,80" sap2010:WorkflowViewState.IdRef="Sequence_15">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+            <Throw Exception="[New System.Exception(&quot;ASSERT FAILED | run 2: empty results table dimensions&quot;)]" sap2010:WorkflowViewState.IdRef="Throw_13" />
+          </Sequence>
+        </If.Then>
+      </If>
+      <If Condition="[Not (results.Columns(0).ColumnName = &quot;RunId&quot; AndAlso results.Columns(0).DataType Is GetType(String) AndAlso results.Columns(1).ColumnName = &quot;RowNumber&quot; AndAlso results.Columns(1).DataType Is GetType(Int32) AndAlso results.Columns(2).ColumnName = &quot;Reference&quot; AndAlso results.Columns(2).DataType Is GetType(String) AndAlso results.Columns(3).ColumnName = &quot;Name&quot; AndAlso results.Columns(3).DataType Is GetType(String) AndAlso results.Columns(4).ColumnName = &quot;Price&quot; AndAlso results.Columns(4).DataType Is GetType(String) AndAlso results.Columns(5).ColumnName = &quot;Status&quot; AndAlso results.Columns(5).DataType Is GetType(String) AndAlso results.Columns(6).ColumnName = &quot;Message&quot; AndAlso results.Columns(6).DataType Is GetType(String) AndAlso results.Columns(7).ColumnName = &quot;OdooId&quot; AndAlso results.Columns(7).DataType Is GetType(String) AndAlso results.Columns(8).ColumnName = &quot;ProcessedAt&quot; AndAlso results.Columns(8).DataType Is GetType(String))]" DisplayName="Assert run 2: exact results column names, order and types" sap:VirtualizedContainerService.HintSize="616,182.4" sap2010:WorkflowViewState.IdRef="If_14">
+        <If.Then>
+          <Sequence DisplayName="Then" sap2010:WorkflowViewState.IdRef="Sequence_16">
+            <Throw Exception="[New System.Exception(&quot;ASSERT FAILED | run 2: exact results column names, order and types&quot;)]" sap2010:WorkflowViewState.IdRef="Throw_14" />
+          </Sequence>
+        </If.Then>
+      </If>
+      <If Condition="[Not (config IsNot Nothing AndAlso config.Count = 4 AndAlso config.ContainsKey(&quot;OdooUrl&quot;) AndAlso config(&quot;OdooUrl&quot;) = &quot;http://localhost:8069&quot; AndAlso config.ContainsKey(&quot;OdooDb&quot;) AndAlso config(&quot;OdooDb&quot;) = &quot;fixture_db&quot; AndAlso config.ContainsKey(&quot;OdooUser&quot;) AndAlso config(&quot;OdooUser&quot;) = &quot;fixture_user&quot; AndAlso config.ContainsKey(&quot;OdooPassword&quot;) AndAlso config(&quot;OdooPassword&quot;) = &quot;fixture_value_not_a_secret&quot;)]" DisplayName="Assert run 2: configuration values loaded" sap:VirtualizedContainerService.HintSize="616,182.4" sap2010:WorkflowViewState.IdRef="If_15">
+        <If.Then>
+          <Sequence DisplayName="Then" sap2010:WorkflowViewState.IdRef="Sequence_17">
+            <Throw Exception="[New System.Exception(&quot;ASSERT FAILED | run 2: configuration values loaded&quot;)]" sap2010:WorkflowViewState.IdRef="Throw_15" />
+          </Sequence>
+        </If.Then>
+      </If>
+      <If Condition="[Not (Not String.IsNullOrWhiteSpace(runId) AndAlso runId.Length = 24)]" DisplayName="Assert run 2: Run ID format length" sap:VirtualizedContainerService.HintSize="616,182.4" sap2010:WorkflowViewState.IdRef="If_16">
+        <If.Then>
+          <Sequence DisplayName="Then" sap2010:WorkflowViewState.IdRef="Sequence_18">
+            <Throw Exception="[New System.Exception(&quot;ASSERT FAILED | run 2: Run ID format length&quot;)]" sap2010:WorkflowViewState.IdRef="Throw_16" />
+          </Sequence>
+        </If.Then>
+      </If>
+      <If Condition="[Not (actualLogPath = logPath AndAlso System.IO.File.Exists(logPath))]" DisplayName="Assert run 2: isolated audit path and file" sap:VirtualizedContainerService.HintSize="616,336" sap2010:WorkflowViewState.IdRef="If_17">
+        <If.Then>
+          <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="449.6,173.6" sap2010:WorkflowViewState.IdRef="Sequence_19">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+            <Throw Exception="[New System.Exception(&quot;ASSERT FAILED | run 2: isolated audit path and file&quot;)]" sap:VirtualizedContainerService.HintSize="416,113.6" sap2010:WorkflowViewState.IdRef="Throw_17" />
+          </Sequence>
+        </If.Then>
+      </If>
+      <If Condition="[Not (System.IO.File.ReadAllText(logPath).StartsWith(auditBefore, StringComparison.Ordinal) AndAlso System.IO.File.ReadAllLines(logPath).Length = 2)]" DisplayName="Assert run 2: audit append and preservation" sap:VirtualizedContainerService.HintSize="616,336" sap2010:WorkflowViewState.IdRef="If_18">
+        <If.Then>
+          <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="449.6,173.6" sap2010:WorkflowViewState.IdRef="Sequence_20">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+            <Throw Exception="[New System.Exception(&quot;ASSERT FAILED | run 2: audit append and preservation&quot;)]" sap:VirtualizedContainerService.HintSize="416,113.6" sap2010:WorkflowViewState.IdRef="Throw_18" />
+          </Sequence>
+        </If.Then>
+      </If>
+      <If Condition="[Not (System.IO.File.ReadAllLines(logPath).Last().EndsWith(&quot; UTC | INFO | RUN_ID=&quot; &amp; runId &amp; &quot; | INITIALIZATION | Products loaded=16&quot;, StringComparison.Ordinal))]" DisplayName="Assert run 2: exact audit entry" sap:VirtualizedContainerService.HintSize="616,336" sap2010:WorkflowViewState.IdRef="If_19">
+        <If.Then>
+          <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="449.6,173.6" sap2010:WorkflowViewState.IdRef="Sequence_21">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+            <Throw Exception="[New System.Exception(&quot;ASSERT FAILED | run 2: exact audit entry&quot;)]" sap:VirtualizedContainerService.HintSize="416,113.6" sap2010:WorkflowViewState.IdRef="Throw_19" />
+          </Sequence>
+        </If.Then>
+      </If>
+      <If Condition="[Not (runId &lt;&gt; firstRunId)]" DisplayName="Assert distinct Run IDs across invocations" sap:VirtualizedContainerService.HintSize="616,336" sap2010:WorkflowViewState.IdRef="If_20">
+        <If.Then>
+          <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="449.6,173.6" sap2010:WorkflowViewState.IdRef="Sequence_22">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+            <Throw Exception="[New System.Exception(&quot;ASSERT FAILED | distinct Run IDs across invocations&quot;)]" sap:VirtualizedContainerService.HintSize="416,113.6" sap2010:WorkflowViewState.IdRef="Throw_20" />
+          </Sequence>
+        </If.Then>
+      </If>
+      <ui:LogMessage DisplayName="Test evidence" sap:VirtualizedContainerService.HintSize="616,165.6" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Info" Message="[&quot;PASS | Valid initialization run 2 | Catalogue=16 | Results=0x9 | Config and audit verified&quot;]" />
+    </Sequence>
+    <Sequence DisplayName="Negative case 1 - Missing Price column" sap:VirtualizedContainerService.HintSize="649.6,948.8" sap2010:WorkflowViewState.IdRef="Sequence_29">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+      <Assign DisplayName="Set caseCatalogue" sap:VirtualizedContainerService.HintSize="616,174.4" sap2010:WorkflowViewState.IdRef="Assign_17">
+        <Assign.To>
+          <OutArgument x:TypeArguments="x:String">[caseCatalogue]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="x:String">[brokenPath]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <Assign DisplayName="Set caseLog" sap:VirtualizedContainerService.HintSize="616,174.4" sap2010:WorkflowViewState.IdRef="Assign_18">
+        <Assign.To>
+          <OutArgument x:TypeArguments="x:String">[caseLog]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="x:String">[System.IO.Path.Combine(tempDir, "negative_1.log")]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <Assign DisplayName="Set caseConfig" sap2010:WorkflowViewState.IdRef="Assign_19">
+        <Assign.To>
+          <OutArgument x:TypeArguments="x:String">[caseConfig]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="x:String">[configPath]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <Assign DisplayName="Set caught" sap2010:WorkflowViewState.IdRef="Assign_20">
+        <Assign.To>
+          <OutArgument x:TypeArguments="x:Boolean">[caught]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="x:Boolean">[False]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <TryCatch DisplayName="Expect InvalidDataException" sap:VirtualizedContainerService.HintSize="616,408" sap2010:WorkflowViewState.IdRef="TryCatch_1">
+        <TryCatch.Try>
+          <Sequence DisplayName="Try" sap:VirtualizedContainerService.HintSize="449.6,227.2" sap2010:WorkflowViewState.IdRef="Sequence_24">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+            <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Invoke actual Init_And_LoadData workflow" sap:VirtualizedContainerService.HintSize="416,167.2" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_3" UnSafe="False" WorkflowFileName="Workflows\Init_And_LoadData.xaml">
+              <ui:InvokeWorkflowFile.Arguments>
+                <OutArgument x:TypeArguments="x:String" x:Key="out_RunId">[runId]</OutArgument>
+                <OutArgument x:TypeArguments="x:String" x:Key="out_LogPath">[actualLogPath]</OutArgument>
+                <OutArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="out_Config">[config]</OutArgument>
+                <OutArgument x:TypeArguments="sd:DataTable" x:Key="out_Results">[results]</OutArgument>
+                <OutArgument x:TypeArguments="sd:DataTable" x:Key="out_Catalogue">[catalogue]</OutArgument>
+                <InArgument x:TypeArguments="x:String" x:Key="in_InputPath">[caseCatalogue]</InArgument>
+                <InArgument x:TypeArguments="x:String" x:Key="in_ConfigPath">[caseConfig]</InArgument>
+                <InArgument x:TypeArguments="x:String" x:Key="in_LogPath">[caseLog]</InArgument>
+              </ui:InvokeWorkflowFile.Arguments>
+            </ui:InvokeWorkflowFile>
+          </Sequence>
+        </TryCatch.Try>
+        <TryCatch.Catches>
+          <Catch x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="Catch`1_1">
+            <ActivityAction x:TypeArguments="s:Exception">
+              <ActivityAction.Argument>
+                <DelegateInArgument x:TypeArguments="s:Exception" Name="ex" />
+              </ActivityAction.Argument>
+              <Sequence DisplayName="Assert expected exception" sap2010:WorkflowViewState.IdRef="Sequence_26">
+                <If Condition="[Not ((TypeOf ex Is System.IO.InvalidDataException AndAlso ex.Message = &quot;Invalid catalogue: missing required columns or no product records.&quot;) OrElse (TypeOf ex.GetBaseException() Is System.IO.InvalidDataException AndAlso ex.GetBaseException().Message = &quot;Invalid catalogue: missing required columns or no product records.&quot;))]" DisplayName="Reject unexpected error" sap2010:WorkflowViewState.IdRef="If_21">
+                  <If.Then>
+                    <Sequence sap2010:WorkflowViewState.IdRef="Sequence_25">
+                      <Throw Exception="[New System.Exception(&quot;ASSERT FAILED | Missing Price column | Unexpected exception type: &quot; &amp; ex.GetBaseException().GetType().FullName, ex)]" sap2010:WorkflowViewState.IdRef="Throw_21" />
+                    </Sequence>
+                  </If.Then>
+                </If>
+                <Assign DisplayName="Set caught" sap2010:WorkflowViewState.IdRef="Assign_21">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:Boolean">[caught]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:Boolean">[True]</InArgument>
+                  </Assign.Value>
+                </Assign>
+              </Sequence>
+            </ActivityAction>
+          </Catch>
+        </TryCatch.Catches>
+      </TryCatch>
+      <If Condition="[Not (caught)]" DisplayName="Assert Missing Price column: expected exception was thrown" sap2010:WorkflowViewState.IdRef="If_22">
+        <If.Then>
+          <Sequence sap2010:WorkflowViewState.IdRef="Sequence_27">
+            <Throw Exception="[New System.Exception(&quot;ASSERT FAILED | Missing Price column: expected exception was thrown&quot;)]" sap2010:WorkflowViewState.IdRef="Throw_22" />
+          </Sequence>
+        </If.Then>
+      </If>
+      <If Condition="[Not (Not System.IO.File.Exists(caseLog))]" DisplayName="Assert Missing Price column: no audit entry before schema validation" sap2010:WorkflowViewState.IdRef="If_23">
+        <If.Then>
+          <Sequence sap2010:WorkflowViewState.IdRef="Sequence_28">
+            <Throw Exception="[New System.Exception(&quot;ASSERT FAILED | Missing Price column: no audit entry before schema validation&quot;)]" sap2010:WorkflowViewState.IdRef="Throw_23" />
+          </Sequence>
+        </If.Then>
+      </If>
+      <ui:LogMessage DisplayName="Test evidence" sap2010:WorkflowViewState.IdRef="LogMessage_3" Level="Info" Message="[&quot;PASS | Missing Price column | Expected InvalidDataException&quot;]" />
+    </Sequence>
+    <Sequence DisplayName="Negative case 2 - Empty catalogue" sap:VirtualizedContainerService.HintSize="649.6,252" sap2010:WorkflowViewState.IdRef="Sequence_35">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+      <Assign DisplayName="Set caseCatalogue" sap2010:WorkflowViewState.IdRef="Assign_22">
+        <Assign.To>
+          <OutArgument x:TypeArguments="x:String">[caseCatalogue]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="x:String">[emptyPath]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <Assign DisplayName="Set caseLog" sap2010:WorkflowViewState.IdRef="Assign_23">
+        <Assign.To>
+          <OutArgument x:TypeArguments="x:String">[caseLog]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="x:String">[System.IO.Path.Combine(tempDir, "negative_2.log")]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <Assign DisplayName="Set caseConfig" sap2010:WorkflowViewState.IdRef="Assign_24">
+        <Assign.To>
+          <OutArgument x:TypeArguments="x:String">[caseConfig]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="x:String">[configPath]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <Assign DisplayName="Set caught" sap2010:WorkflowViewState.IdRef="Assign_25">
+        <Assign.To>
+          <OutArgument x:TypeArguments="x:Boolean">[caught]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="x:Boolean">[False]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <TryCatch DisplayName="Expect InvalidDataException" sap2010:WorkflowViewState.IdRef="TryCatch_2">
+        <TryCatch.Try>
+          <Sequence sap2010:WorkflowViewState.IdRef="Sequence_30">
+            <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Invoke actual Init_And_LoadData workflow" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_4" UnSafe="False" WorkflowFileName="Workflows\Init_And_LoadData.xaml">
+              <ui:InvokeWorkflowFile.Arguments>
+                <OutArgument x:TypeArguments="x:String" x:Key="out_RunId">[runId]</OutArgument>
+                <OutArgument x:TypeArguments="x:String" x:Key="out_LogPath">[actualLogPath]</OutArgument>
+                <OutArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="out_Config">[config]</OutArgument>
+                <OutArgument x:TypeArguments="sd:DataTable" x:Key="out_Results">[results]</OutArgument>
+                <OutArgument x:TypeArguments="sd:DataTable" x:Key="out_Catalogue">[catalogue]</OutArgument>
+                <InArgument x:TypeArguments="x:String" x:Key="in_InputPath">[caseCatalogue]</InArgument>
+                <InArgument x:TypeArguments="x:String" x:Key="in_ConfigPath">[caseConfig]</InArgument>
+                <InArgument x:TypeArguments="x:String" x:Key="in_LogPath">[caseLog]</InArgument>
+              </ui:InvokeWorkflowFile.Arguments>
+            </ui:InvokeWorkflowFile>
+          </Sequence>
+        </TryCatch.Try>
+        <TryCatch.Catches>
+          <Catch x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="Catch`1_2">
+            <ActivityAction x:TypeArguments="s:Exception">
+              <ActivityAction.Argument>
+                <DelegateInArgument x:TypeArguments="s:Exception" Name="ex" />
+              </ActivityAction.Argument>
+              <Sequence DisplayName="Assert expected exception" sap2010:WorkflowViewState.IdRef="Sequence_32">
+                <If Condition="[Not ((TypeOf ex Is System.IO.InvalidDataException AndAlso ex.Message = &quot;Invalid catalogue: missing required columns or no product records.&quot;) OrElse (TypeOf ex.GetBaseException() Is System.IO.InvalidDataException AndAlso ex.GetBaseException().Message = &quot;Invalid catalogue: missing required columns or no product records.&quot;))]" DisplayName="Reject unexpected error" sap2010:WorkflowViewState.IdRef="If_24">
+                  <If.Then>
+                    <Sequence sap2010:WorkflowViewState.IdRef="Sequence_31">
+                      <Throw Exception="[New System.Exception(&quot;ASSERT FAILED | Empty catalogue | Unexpected exception type: &quot; &amp; ex.GetBaseException().GetType().FullName, ex)]" sap2010:WorkflowViewState.IdRef="Throw_24" />
+                    </Sequence>
+                  </If.Then>
+                </If>
+                <Assign DisplayName="Set caught" sap2010:WorkflowViewState.IdRef="Assign_26">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:Boolean">[caught]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:Boolean">[True]</InArgument>
+                  </Assign.Value>
+                </Assign>
+              </Sequence>
+            </ActivityAction>
+          </Catch>
+        </TryCatch.Catches>
+      </TryCatch>
+      <If Condition="[Not (caught)]" DisplayName="Assert Empty catalogue: expected exception was thrown" sap2010:WorkflowViewState.IdRef="If_25">
+        <If.Then>
+          <Sequence sap2010:WorkflowViewState.IdRef="Sequence_33">
+            <Throw Exception="[New System.Exception(&quot;ASSERT FAILED | Empty catalogue: expected exception was thrown&quot;)]" sap2010:WorkflowViewState.IdRef="Throw_25" />
+          </Sequence>
+        </If.Then>
+      </If>
+      <If Condition="[Not (Not System.IO.File.Exists(caseLog))]" DisplayName="Assert Empty catalogue: no audit entry before schema validation" sap2010:WorkflowViewState.IdRef="If_26">
+        <If.Then>
+          <Sequence sap2010:WorkflowViewState.IdRef="Sequence_34">
+            <Throw Exception="[New System.Exception(&quot;ASSERT FAILED | Empty catalogue: no audit entry before schema validation&quot;)]" sap2010:WorkflowViewState.IdRef="Throw_26" />
+          </Sequence>
+        </If.Then>
+      </If>
+      <ui:LogMessage DisplayName="Test evidence" sap2010:WorkflowViewState.IdRef="LogMessage_4" Level="Info" Message="[&quot;PASS | Empty catalogue | Expected InvalidDataException&quot;]" />
+    </Sequence>
+    <Sequence DisplayName="Negative case 3 - Missing OdooUrl" sap:VirtualizedContainerService.HintSize="649.6,252" sap2010:WorkflowViewState.IdRef="Sequence_40">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+      <Assign DisplayName="Set caseCatalogue" sap2010:WorkflowViewState.IdRef="Assign_27">
+        <Assign.To>
+          <OutArgument x:TypeArguments="x:String">[caseCatalogue]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="x:String">[validPath]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <Assign DisplayName="Set caseLog" sap2010:WorkflowViewState.IdRef="Assign_28">
+        <Assign.To>
+          <OutArgument x:TypeArguments="x:String">[caseLog]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="x:String">[System.IO.Path.Combine(tempDir, "negative_3.log")]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <Assign DisplayName="Set caseConfig" sap2010:WorkflowViewState.IdRef="Assign_29">
+        <Assign.To>
+          <OutArgument x:TypeArguments="x:String">[caseConfig]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="x:String">[System.IO.Path.Combine(tempDir, "negative_3.json")]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <ui:AppendLine File="{x:Null}" DisplayName="Create synthetic configuration fixture" FileName="[caseConfig]" sap2010:WorkflowViewState.IdRef="AppendLine_2" Text="[&quot;{&quot;&quot;OdooDb&quot;&quot;:&quot;&quot;fixture_db&quot;&quot;,&quot;&quot;OdooUser&quot;&quot;:&quot;&quot;fixture_user&quot;&quot;,&quot;&quot;OdooPassword&quot;&quot;:&quot;&quot;fixture_value_not_a_secret&quot;&quot;}&quot;]" UseDefaultEncoding="False" />
+      <Assign DisplayName="Set caught" sap2010:WorkflowViewState.IdRef="Assign_30">
+        <Assign.To>
+          <OutArgument x:TypeArguments="x:Boolean">[caught]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="x:Boolean">[False]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <TryCatch DisplayName="Expect InvalidDataException" sap2010:WorkflowViewState.IdRef="TryCatch_3">
+        <TryCatch.Try>
+          <Sequence sap2010:WorkflowViewState.IdRef="Sequence_36">
+            <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Invoke actual Init_And_LoadData workflow" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_5" UnSafe="False" WorkflowFileName="Workflows\Init_And_LoadData.xaml">
+              <ui:InvokeWorkflowFile.Arguments>
+                <OutArgument x:TypeArguments="x:String" x:Key="out_RunId">[runId]</OutArgument>
+                <OutArgument x:TypeArguments="x:String" x:Key="out_LogPath">[actualLogPath]</OutArgument>
+                <OutArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="out_Config">[config]</OutArgument>
+                <OutArgument x:TypeArguments="sd:DataTable" x:Key="out_Results">[results]</OutArgument>
+                <OutArgument x:TypeArguments="sd:DataTable" x:Key="out_Catalogue">[catalogue]</OutArgument>
+                <InArgument x:TypeArguments="x:String" x:Key="in_InputPath">[caseCatalogue]</InArgument>
+                <InArgument x:TypeArguments="x:String" x:Key="in_ConfigPath">[caseConfig]</InArgument>
+                <InArgument x:TypeArguments="x:String" x:Key="in_LogPath">[caseLog]</InArgument>
+              </ui:InvokeWorkflowFile.Arguments>
+            </ui:InvokeWorkflowFile>
+          </Sequence>
+        </TryCatch.Try>
+        <TryCatch.Catches>
+          <Catch x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="Catch`1_3">
+            <ActivityAction x:TypeArguments="s:Exception">
+              <ActivityAction.Argument>
+                <DelegateInArgument x:TypeArguments="s:Exception" Name="ex" />
+              </ActivityAction.Argument>
+              <Sequence DisplayName="Assert expected exception" sap2010:WorkflowViewState.IdRef="Sequence_38">
+                <If Condition="[Not ((TypeOf ex Is System.IO.InvalidDataException AndAlso ex.Message = &quot;Invalid Odoo configuration: required settings are missing or empty.&quot;) OrElse (TypeOf ex.GetBaseException() Is System.IO.InvalidDataException AndAlso ex.GetBaseException().Message = &quot;Invalid Odoo configuration: required settings are missing or empty.&quot;))]" DisplayName="Reject unexpected error" sap2010:WorkflowViewState.IdRef="If_27">
+                  <If.Then>
+                    <Sequence sap2010:WorkflowViewState.IdRef="Sequence_37">
+                      <Throw Exception="[New System.Exception(&quot;ASSERT FAILED | Missing OdooUrl | Unexpected exception type: &quot; &amp; ex.GetBaseException().GetType().FullName, ex)]" sap2010:WorkflowViewState.IdRef="Throw_27" />
+                    </Sequence>
+                  </If.Then>
+                </If>
+                <Assign DisplayName="Set caught" sap2010:WorkflowViewState.IdRef="Assign_31">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:Boolean">[caught]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:Boolean">[True]</InArgument>
+                  </Assign.Value>
+                </Assign>
+              </Sequence>
+            </ActivityAction>
+          </Catch>
+        </TryCatch.Catches>
+      </TryCatch>
+      <If Condition="[Not (caught)]" DisplayName="Assert Missing OdooUrl: expected exception was thrown" sap2010:WorkflowViewState.IdRef="If_28">
+        <If.Then>
+          <Sequence sap2010:WorkflowViewState.IdRef="Sequence_39">
+            <Throw Exception="[New System.Exception(&quot;ASSERT FAILED | Missing OdooUrl: expected exception was thrown&quot;)]" sap2010:WorkflowViewState.IdRef="Throw_28" />
+          </Sequence>
+        </If.Then>
+      </If>
+      <ui:LogMessage DisplayName="Test evidence" sap2010:WorkflowViewState.IdRef="LogMessage_5" Level="Info" Message="[&quot;PASS | Missing OdooUrl | Expected InvalidDataException&quot;]" />
+    </Sequence>
+    <Sequence DisplayName="Negative case 4 - Missing OdooDb" sap2010:WorkflowViewState.IdRef="Sequence_45">
+      <Assign DisplayName="Set caseCatalogue" sap2010:WorkflowViewState.IdRef="Assign_32">
+        <Assign.To>
+          <OutArgument x:TypeArguments="x:String">[caseCatalogue]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="x:String">[validPath]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <Assign DisplayName="Set caseLog" sap2010:WorkflowViewState.IdRef="Assign_33">
+        <Assign.To>
+          <OutArgument x:TypeArguments="x:String">[caseLog]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="x:String">[System.IO.Path.Combine(tempDir, "negative_4.log")]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <Assign DisplayName="Set caseConfig" sap2010:WorkflowViewState.IdRef="Assign_34">
+        <Assign.To>
+          <OutArgument x:TypeArguments="x:String">[caseConfig]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="x:String">[System.IO.Path.Combine(tempDir, "negative_4.json")]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <ui:AppendLine File="{x:Null}" DisplayName="Create synthetic configuration fixture" FileName="[caseConfig]" sap2010:WorkflowViewState.IdRef="AppendLine_3" Text="[&quot;{&quot;&quot;OdooUrl&quot;&quot;:&quot;&quot;http://localhost:8069&quot;&quot;,&quot;&quot;OdooUser&quot;&quot;:&quot;&quot;fixture_user&quot;&quot;,&quot;&quot;OdooPassword&quot;&quot;:&quot;&quot;fixture_value_not_a_secret&quot;&quot;}&quot;]" UseDefaultEncoding="False" />
+      <Assign DisplayName="Set caught" sap2010:WorkflowViewState.IdRef="Assign_35">
+        <Assign.To>
+          <OutArgument x:TypeArguments="x:Boolean">[caught]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="x:Boolean">[False]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <TryCatch DisplayName="Expect InvalidDataException" sap2010:WorkflowViewState.IdRef="TryCatch_4">
+        <TryCatch.Try>
+          <Sequence sap2010:WorkflowViewState.IdRef="Sequence_41">
+            <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Invoke actual Init_And_LoadData workflow" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_6" UnSafe="False" WorkflowFileName="Workflows\Init_And_LoadData.xaml">
+              <ui:InvokeWorkflowFile.Arguments>
+                <OutArgument x:TypeArguments="x:String" x:Key="out_RunId">[runId]</OutArgument>
+                <OutArgument x:TypeArguments="x:String" x:Key="out_LogPath">[actualLogPath]</OutArgument>
+                <OutArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="out_Config">[config]</OutArgument>
+                <OutArgument x:TypeArguments="sd:DataTable" x:Key="out_Results">[results]</OutArgument>
+                <OutArgument x:TypeArguments="sd:DataTable" x:Key="out_Catalogue">[catalogue]</OutArgument>
+                <InArgument x:TypeArguments="x:String" x:Key="in_InputPath">[caseCatalogue]</InArgument>
+                <InArgument x:TypeArguments="x:String" x:Key="in_ConfigPath">[caseConfig]</InArgument>
+                <InArgument x:TypeArguments="x:String" x:Key="in_LogPath">[caseLog]</InArgument>
+              </ui:InvokeWorkflowFile.Arguments>
+            </ui:InvokeWorkflowFile>
+          </Sequence>
+        </TryCatch.Try>
+        <TryCatch.Catches>
+          <Catch x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="Catch`1_4">
+            <ActivityAction x:TypeArguments="s:Exception">
+              <ActivityAction.Argument>
+                <DelegateInArgument x:TypeArguments="s:Exception" Name="ex" />
+              </ActivityAction.Argument>
+              <Sequence DisplayName="Assert expected exception" sap2010:WorkflowViewState.IdRef="Sequence_43">
+                <If Condition="[Not ((TypeOf ex Is System.IO.InvalidDataException AndAlso ex.Message = &quot;Invalid Odoo configuration: required settings are missing or empty.&quot;) OrElse (TypeOf ex.GetBaseException() Is System.IO.InvalidDataException AndAlso ex.GetBaseException().Message = &quot;Invalid Odoo configuration: required settings are missing or empty.&quot;))]" DisplayName="Reject unexpected error" sap2010:WorkflowViewState.IdRef="If_29">
+                  <If.Then>
+                    <Sequence sap2010:WorkflowViewState.IdRef="Sequence_42">
+                      <Throw Exception="[New System.Exception(&quot;ASSERT FAILED | Missing OdooDb | Unexpected exception type: &quot; &amp; ex.GetBaseException().GetType().FullName, ex)]" sap2010:WorkflowViewState.IdRef="Throw_29" />
+                    </Sequence>
+                  </If.Then>
+                </If>
+                <Assign DisplayName="Set caught" sap2010:WorkflowViewState.IdRef="Assign_36">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:Boolean">[caught]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:Boolean">[True]</InArgument>
+                  </Assign.Value>
+                </Assign>
+              </Sequence>
+            </ActivityAction>
+          </Catch>
+        </TryCatch.Catches>
+      </TryCatch>
+      <If Condition="[Not (caught)]" DisplayName="Assert Missing OdooDb: expected exception was thrown" sap2010:WorkflowViewState.IdRef="If_30">
+        <If.Then>
+          <Sequence sap2010:WorkflowViewState.IdRef="Sequence_44">
+            <Throw Exception="[New System.Exception(&quot;ASSERT FAILED | Missing OdooDb: expected exception was thrown&quot;)]" sap2010:WorkflowViewState.IdRef="Throw_30" />
+          </Sequence>
+        </If.Then>
+      </If>
+      <ui:LogMessage DisplayName="Test evidence" sap2010:WorkflowViewState.IdRef="LogMessage_6" Level="Info" Message="[&quot;PASS | Missing OdooDb | Expected InvalidDataException&quot;]" />
+    </Sequence>
+    <Sequence DisplayName="Negative case 5 - Missing OdooUser" sap2010:WorkflowViewState.IdRef="Sequence_50">
+      <Assign DisplayName="Set caseCatalogue" sap2010:WorkflowViewState.IdRef="Assign_37">
+        <Assign.To>
+          <OutArgument x:TypeArguments="x:String">[caseCatalogue]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="x:String">[validPath]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <Assign DisplayName="Set caseLog" sap2010:WorkflowViewState.IdRef="Assign_38">
+        <Assign.To>
+          <OutArgument x:TypeArguments="x:String">[caseLog]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="x:String">[System.IO.Path.Combine(tempDir, "negative_5.log")]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <Assign DisplayName="Set caseConfig" sap2010:WorkflowViewState.IdRef="Assign_39">
+        <Assign.To>
+          <OutArgument x:TypeArguments="x:String">[caseConfig]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="x:String">[System.IO.Path.Combine(tempDir, "negative_5.json")]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <ui:AppendLine File="{x:Null}" DisplayName="Create synthetic configuration fixture" FileName="[caseConfig]" sap2010:WorkflowViewState.IdRef="AppendLine_4" Text="[&quot;{&quot;&quot;OdooUrl&quot;&quot;:&quot;&quot;http://localhost:8069&quot;&quot;,&quot;&quot;OdooDb&quot;&quot;:&quot;&quot;fixture_db&quot;&quot;,&quot;&quot;OdooPassword&quot;&quot;:&quot;&quot;fixture_value_not_a_secret&quot;&quot;}&quot;]" UseDefaultEncoding="False" />
+      <Assign DisplayName="Set caught" sap2010:WorkflowViewState.IdRef="Assign_40">
+        <Assign.To>
+          <OutArgument x:TypeArguments="x:Boolean">[caught]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="x:Boolean">[False]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <TryCatch DisplayName="Expect InvalidDataException" sap2010:WorkflowViewState.IdRef="TryCatch_5">
+        <TryCatch.Try>
+          <Sequence sap2010:WorkflowViewState.IdRef="Sequence_46">
+            <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Invoke actual Init_And_LoadData workflow" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_7" UnSafe="False" WorkflowFileName="Workflows\Init_And_LoadData.xaml">
+              <ui:InvokeWorkflowFile.Arguments>
+                <OutArgument x:TypeArguments="x:String" x:Key="out_RunId">[runId]</OutArgument>
+                <OutArgument x:TypeArguments="x:String" x:Key="out_LogPath">[actualLogPath]</OutArgument>
+                <OutArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="out_Config">[config]</OutArgument>
+                <OutArgument x:TypeArguments="sd:DataTable" x:Key="out_Results">[results]</OutArgument>
+                <OutArgument x:TypeArguments="sd:DataTable" x:Key="out_Catalogue">[catalogue]</OutArgument>
+                <InArgument x:TypeArguments="x:String" x:Key="in_InputPath">[caseCatalogue]</InArgument>
+                <InArgument x:TypeArguments="x:String" x:Key="in_ConfigPath">[caseConfig]</InArgument>
+                <InArgument x:TypeArguments="x:String" x:Key="in_LogPath">[caseLog]</InArgument>
+              </ui:InvokeWorkflowFile.Arguments>
+            </ui:InvokeWorkflowFile>
+          </Sequence>
+        </TryCatch.Try>
+        <TryCatch.Catches>
+          <Catch x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="Catch`1_5">
+            <ActivityAction x:TypeArguments="s:Exception">
+              <ActivityAction.Argument>
+                <DelegateInArgument x:TypeArguments="s:Exception" Name="ex" />
+              </ActivityAction.Argument>
+              <Sequence DisplayName="Assert expected exception" sap2010:WorkflowViewState.IdRef="Sequence_48">
+                <If Condition="[Not ((TypeOf ex Is System.IO.InvalidDataException AndAlso ex.Message = &quot;Invalid Odoo configuration: required settings are missing or empty.&quot;) OrElse (TypeOf ex.GetBaseException() Is System.IO.InvalidDataException AndAlso ex.GetBaseException().Message = &quot;Invalid Odoo configuration: required settings are missing or empty.&quot;))]" DisplayName="Reject unexpected error" sap2010:WorkflowViewState.IdRef="If_31">
+                  <If.Then>
+                    <Sequence sap2010:WorkflowViewState.IdRef="Sequence_47">
+                      <Throw Exception="[New System.Exception(&quot;ASSERT FAILED | Missing OdooUser | Unexpected exception type: &quot; &amp; ex.GetBaseException().GetType().FullName, ex)]" sap2010:WorkflowViewState.IdRef="Throw_31" />
+                    </Sequence>
+                  </If.Then>
+                </If>
+                <Assign DisplayName="Set caught" sap2010:WorkflowViewState.IdRef="Assign_41">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:Boolean">[caught]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:Boolean">[True]</InArgument>
+                  </Assign.Value>
+                </Assign>
+              </Sequence>
+            </ActivityAction>
+          </Catch>
+        </TryCatch.Catches>
+      </TryCatch>
+      <If Condition="[Not (caught)]" DisplayName="Assert Missing OdooUser: expected exception was thrown" sap2010:WorkflowViewState.IdRef="If_32">
+        <If.Then>
+          <Sequence sap2010:WorkflowViewState.IdRef="Sequence_49">
+            <Throw Exception="[New System.Exception(&quot;ASSERT FAILED | Missing OdooUser: expected exception was thrown&quot;)]" sap2010:WorkflowViewState.IdRef="Throw_32" />
+          </Sequence>
+        </If.Then>
+      </If>
+      <ui:LogMessage DisplayName="Test evidence" sap2010:WorkflowViewState.IdRef="LogMessage_7" Level="Info" Message="[&quot;PASS | Missing OdooUser | Expected InvalidDataException&quot;]" />
+    </Sequence>
+    <Sequence DisplayName="Negative case 6 - Missing OdooPassword" sap2010:WorkflowViewState.IdRef="Sequence_55">
+      <Assign DisplayName="Set caseCatalogue" sap2010:WorkflowViewState.IdRef="Assign_42">
+        <Assign.To>
+          <OutArgument x:TypeArguments="x:String">[caseCatalogue]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="x:String">[validPath]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <Assign DisplayName="Set caseLog" sap2010:WorkflowViewState.IdRef="Assign_43">
+        <Assign.To>
+          <OutArgument x:TypeArguments="x:String">[caseLog]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="x:String">[System.IO.Path.Combine(tempDir, "negative_6.log")]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <Assign DisplayName="Set caseConfig" sap2010:WorkflowViewState.IdRef="Assign_44">
+        <Assign.To>
+          <OutArgument x:TypeArguments="x:String">[caseConfig]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="x:String">[System.IO.Path.Combine(tempDir, "negative_6.json")]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <ui:AppendLine File="{x:Null}" DisplayName="Create synthetic configuration fixture" FileName="[caseConfig]" sap2010:WorkflowViewState.IdRef="AppendLine_5" Text="[&quot;{&quot;&quot;OdooUrl&quot;&quot;:&quot;&quot;http://localhost:8069&quot;&quot;,&quot;&quot;OdooDb&quot;&quot;:&quot;&quot;fixture_db&quot;&quot;,&quot;&quot;OdooUser&quot;&quot;:&quot;&quot;fixture_user&quot;&quot;}&quot;]" UseDefaultEncoding="False" />
+      <Assign DisplayName="Set caught" sap2010:WorkflowViewState.IdRef="Assign_45">
+        <Assign.To>
+          <OutArgument x:TypeArguments="x:Boolean">[caught]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="x:Boolean">[False]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <TryCatch DisplayName="Expect InvalidDataException" sap2010:WorkflowViewState.IdRef="TryCatch_6">
+        <TryCatch.Try>
+          <Sequence sap2010:WorkflowViewState.IdRef="Sequence_51">
+            <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Invoke actual Init_And_LoadData workflow" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_8" UnSafe="False" WorkflowFileName="Workflows\Init_And_LoadData.xaml">
+              <ui:InvokeWorkflowFile.Arguments>
+                <OutArgument x:TypeArguments="x:String" x:Key="out_RunId">[runId]</OutArgument>
+                <OutArgument x:TypeArguments="x:String" x:Key="out_LogPath">[actualLogPath]</OutArgument>
+                <OutArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="out_Config">[config]</OutArgument>
+                <OutArgument x:TypeArguments="sd:DataTable" x:Key="out_Results">[results]</OutArgument>
+                <OutArgument x:TypeArguments="sd:DataTable" x:Key="out_Catalogue">[catalogue]</OutArgument>
+                <InArgument x:TypeArguments="x:String" x:Key="in_InputPath">[caseCatalogue]</InArgument>
+                <InArgument x:TypeArguments="x:String" x:Key="in_ConfigPath">[caseConfig]</InArgument>
+                <InArgument x:TypeArguments="x:String" x:Key="in_LogPath">[caseLog]</InArgument>
+              </ui:InvokeWorkflowFile.Arguments>
+            </ui:InvokeWorkflowFile>
+          </Sequence>
+        </TryCatch.Try>
+        <TryCatch.Catches>
+          <Catch x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="Catch`1_6">
+            <ActivityAction x:TypeArguments="s:Exception">
+              <ActivityAction.Argument>
+                <DelegateInArgument x:TypeArguments="s:Exception" Name="ex" />
+              </ActivityAction.Argument>
+              <Sequence DisplayName="Assert expected exception" sap2010:WorkflowViewState.IdRef="Sequence_53">
+                <If Condition="[Not ((TypeOf ex Is System.IO.InvalidDataException AndAlso ex.Message = &quot;Invalid Odoo configuration: required settings are missing or empty.&quot;) OrElse (TypeOf ex.GetBaseException() Is System.IO.InvalidDataException AndAlso ex.GetBaseException().Message = &quot;Invalid Odoo configuration: required settings are missing or empty.&quot;))]" DisplayName="Reject unexpected error" sap2010:WorkflowViewState.IdRef="If_33">
+                  <If.Then>
+                    <Sequence sap2010:WorkflowViewState.IdRef="Sequence_52">
+                      <Throw Exception="[New System.Exception(&quot;ASSERT FAILED | Missing OdooPassword | Unexpected exception type: &quot; &amp; ex.GetBaseException().GetType().FullName, ex)]" sap2010:WorkflowViewState.IdRef="Throw_33" />
+                    </Sequence>
+                  </If.Then>
+                </If>
+                <Assign DisplayName="Set caught" sap2010:WorkflowViewState.IdRef="Assign_46">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:Boolean">[caught]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:Boolean">[True]</InArgument>
+                  </Assign.Value>
+                </Assign>
+              </Sequence>
+            </ActivityAction>
+          </Catch>
+        </TryCatch.Catches>
+      </TryCatch>
+      <If Condition="[Not (caught)]" DisplayName="Assert Missing OdooPassword: expected exception was thrown" sap2010:WorkflowViewState.IdRef="If_34">
+        <If.Then>
+          <Sequence sap2010:WorkflowViewState.IdRef="Sequence_54">
+            <Throw Exception="[New System.Exception(&quot;ASSERT FAILED | Missing OdooPassword: expected exception was thrown&quot;)]" sap2010:WorkflowViewState.IdRef="Throw_34" />
+          </Sequence>
+        </If.Then>
+      </If>
+      <ui:LogMessage DisplayName="Test evidence" sap2010:WorkflowViewState.IdRef="LogMessage_8" Level="Info" Message="[&quot;PASS | Missing OdooPassword | Expected InvalidDataException&quot;]" />
+    </Sequence>
+    <Sequence DisplayName="Negative case 7 - Blank OdooUrl" sap2010:WorkflowViewState.IdRef="Sequence_60">
+      <Assign DisplayName="Set caseCatalogue" sap2010:WorkflowViewState.IdRef="Assign_47">
+        <Assign.To>
+          <OutArgument x:TypeArguments="x:String">[caseCatalogue]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="x:String">[validPath]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <Assign DisplayName="Set caseLog" sap2010:WorkflowViewState.IdRef="Assign_48">
+        <Assign.To>
+          <OutArgument x:TypeArguments="x:String">[caseLog]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="x:String">[System.IO.Path.Combine(tempDir, "negative_7.log")]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <Assign DisplayName="Set caseConfig" sap2010:WorkflowViewState.IdRef="Assign_49">
+        <Assign.To>
+          <OutArgument x:TypeArguments="x:String">[caseConfig]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="x:String">[System.IO.Path.Combine(tempDir, "negative_7.json")]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <ui:AppendLine File="{x:Null}" DisplayName="Create synthetic configuration fixture" FileName="[caseConfig]" sap2010:WorkflowViewState.IdRef="AppendLine_6" Text="[&quot;{&quot;&quot;OdooUrl&quot;&quot;:&quot;&quot;  &quot;&quot;,&quot;&quot;OdooDb&quot;&quot;:&quot;&quot;fixture_db&quot;&quot;,&quot;&quot;OdooUser&quot;&quot;:&quot;&quot;fixture_user&quot;&quot;,&quot;&quot;OdooPassword&quot;&quot;:&quot;&quot;fixture_value_not_a_secret&quot;&quot;}&quot;]" UseDefaultEncoding="False" />
+      <Assign DisplayName="Set caught" sap2010:WorkflowViewState.IdRef="Assign_50">
+        <Assign.To>
+          <OutArgument x:TypeArguments="x:Boolean">[caught]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="x:Boolean">[False]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <TryCatch DisplayName="Expect InvalidDataException" sap2010:WorkflowViewState.IdRef="TryCatch_7">
+        <TryCatch.Try>
+          <Sequence sap2010:WorkflowViewState.IdRef="Sequence_56">
+            <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Invoke actual Init_And_LoadData workflow" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_9" UnSafe="False" WorkflowFileName="Workflows\Init_And_LoadData.xaml">
+              <ui:InvokeWorkflowFile.Arguments>
+                <OutArgument x:TypeArguments="x:String" x:Key="out_RunId">[runId]</OutArgument>
+                <OutArgument x:TypeArguments="x:String" x:Key="out_LogPath">[actualLogPath]</OutArgument>
+                <OutArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="out_Config">[config]</OutArgument>
+                <OutArgument x:TypeArguments="sd:DataTable" x:Key="out_Results">[results]</OutArgument>
+                <OutArgument x:TypeArguments="sd:DataTable" x:Key="out_Catalogue">[catalogue]</OutArgument>
+                <InArgument x:TypeArguments="x:String" x:Key="in_InputPath">[caseCatalogue]</InArgument>
+                <InArgument x:TypeArguments="x:String" x:Key="in_ConfigPath">[caseConfig]</InArgument>
+                <InArgument x:TypeArguments="x:String" x:Key="in_LogPath">[caseLog]</InArgument>
+              </ui:InvokeWorkflowFile.Arguments>
+            </ui:InvokeWorkflowFile>
+          </Sequence>
+        </TryCatch.Try>
+        <TryCatch.Catches>
+          <Catch x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="Catch`1_7">
+            <ActivityAction x:TypeArguments="s:Exception">
+              <ActivityAction.Argument>
+                <DelegateInArgument x:TypeArguments="s:Exception" Name="ex" />
+              </ActivityAction.Argument>
+              <Sequence DisplayName="Assert expected exception" sap2010:WorkflowViewState.IdRef="Sequence_58">
+                <If Condition="[Not ((TypeOf ex Is System.IO.InvalidDataException AndAlso ex.Message = &quot;Invalid Odoo configuration: required settings are missing or empty.&quot;) OrElse (TypeOf ex.GetBaseException() Is System.IO.InvalidDataException AndAlso ex.GetBaseException().Message = &quot;Invalid Odoo configuration: required settings are missing or empty.&quot;))]" DisplayName="Reject unexpected error" sap2010:WorkflowViewState.IdRef="If_35">
+                  <If.Then>
+                    <Sequence sap2010:WorkflowViewState.IdRef="Sequence_57">
+                      <Throw Exception="[New System.Exception(&quot;ASSERT FAILED | Blank OdooUrl | Unexpected exception type: &quot; &amp; ex.GetBaseException().GetType().FullName, ex)]" sap2010:WorkflowViewState.IdRef="Throw_35" />
+                    </Sequence>
+                  </If.Then>
+                </If>
+                <Assign DisplayName="Set caught" sap2010:WorkflowViewState.IdRef="Assign_51">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:Boolean">[caught]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:Boolean">[True]</InArgument>
+                  </Assign.Value>
+                </Assign>
+              </Sequence>
+            </ActivityAction>
+          </Catch>
+        </TryCatch.Catches>
+      </TryCatch>
+      <If Condition="[Not (caught)]" DisplayName="Assert Blank OdooUrl: expected exception was thrown" sap2010:WorkflowViewState.IdRef="If_36">
+        <If.Then>
+          <Sequence sap2010:WorkflowViewState.IdRef="Sequence_59">
+            <Throw Exception="[New System.Exception(&quot;ASSERT FAILED | Blank OdooUrl: expected exception was thrown&quot;)]" sap2010:WorkflowViewState.IdRef="Throw_36" />
+          </Sequence>
+        </If.Then>
+      </If>
+      <ui:LogMessage DisplayName="Test evidence" sap2010:WorkflowViewState.IdRef="LogMessage_9" Level="Info" Message="[&quot;PASS | Blank OdooUrl | Expected InvalidDataException&quot;]" />
+    </Sequence>
+    <Sequence DisplayName="Negative case 8 - Blank OdooDb" sap2010:WorkflowViewState.IdRef="Sequence_65">
+      <Assign DisplayName="Set caseCatalogue" sap2010:WorkflowViewState.IdRef="Assign_52">
+        <Assign.To>
+          <OutArgument x:TypeArguments="x:String">[caseCatalogue]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="x:String">[validPath]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <Assign DisplayName="Set caseLog" sap2010:WorkflowViewState.IdRef="Assign_53">
+        <Assign.To>
+          <OutArgument x:TypeArguments="x:String">[caseLog]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="x:String">[System.IO.Path.Combine(tempDir, "negative_8.log")]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <Assign DisplayName="Set caseConfig" sap2010:WorkflowViewState.IdRef="Assign_54">
+        <Assign.To>
+          <OutArgument x:TypeArguments="x:String">[caseConfig]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="x:String">[System.IO.Path.Combine(tempDir, "negative_8.json")]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <ui:AppendLine File="{x:Null}" DisplayName="Create synthetic configuration fixture" FileName="[caseConfig]" sap2010:WorkflowViewState.IdRef="AppendLine_7" Text="[&quot;{&quot;&quot;OdooUrl&quot;&quot;:&quot;&quot;http://localhost:8069&quot;&quot;,&quot;&quot;OdooDb&quot;&quot;:&quot;&quot;  &quot;&quot;,&quot;&quot;OdooUser&quot;&quot;:&quot;&quot;fixture_user&quot;&quot;,&quot;&quot;OdooPassword&quot;&quot;:&quot;&quot;fixture_value_not_a_secret&quot;&quot;}&quot;]" UseDefaultEncoding="False" />
+      <Assign DisplayName="Set caught" sap2010:WorkflowViewState.IdRef="Assign_55">
+        <Assign.To>
+          <OutArgument x:TypeArguments="x:Boolean">[caught]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="x:Boolean">[False]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <TryCatch DisplayName="Expect InvalidDataException" sap2010:WorkflowViewState.IdRef="TryCatch_8">
+        <TryCatch.Try>
+          <Sequence sap2010:WorkflowViewState.IdRef="Sequence_61">
+            <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Invoke actual Init_And_LoadData workflow" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_10" UnSafe="False" WorkflowFileName="Workflows\Init_And_LoadData.xaml">
+              <ui:InvokeWorkflowFile.Arguments>
+                <OutArgument x:TypeArguments="x:String" x:Key="out_RunId">[runId]</OutArgument>
+                <OutArgument x:TypeArguments="x:String" x:Key="out_LogPath">[actualLogPath]</OutArgument>
+                <OutArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="out_Config">[config]</OutArgument>
+                <OutArgument x:TypeArguments="sd:DataTable" x:Key="out_Results">[results]</OutArgument>
+                <OutArgument x:TypeArguments="sd:DataTable" x:Key="out_Catalogue">[catalogue]</OutArgument>
+                <InArgument x:TypeArguments="x:String" x:Key="in_InputPath">[caseCatalogue]</InArgument>
+                <InArgument x:TypeArguments="x:String" x:Key="in_ConfigPath">[caseConfig]</InArgument>
+                <InArgument x:TypeArguments="x:String" x:Key="in_LogPath">[caseLog]</InArgument>
+              </ui:InvokeWorkflowFile.Arguments>
+            </ui:InvokeWorkflowFile>
+          </Sequence>
+        </TryCatch.Try>
+        <TryCatch.Catches>
+          <Catch x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="Catch`1_8">
+            <ActivityAction x:TypeArguments="s:Exception">
+              <ActivityAction.Argument>
+                <DelegateInArgument x:TypeArguments="s:Exception" Name="ex" />
+              </ActivityAction.Argument>
+              <Sequence DisplayName="Assert expected exception" sap2010:WorkflowViewState.IdRef="Sequence_63">
+                <If Condition="[Not ((TypeOf ex Is System.IO.InvalidDataException AndAlso ex.Message = &quot;Invalid Odoo configuration: required settings are missing or empty.&quot;) OrElse (TypeOf ex.GetBaseException() Is System.IO.InvalidDataException AndAlso ex.GetBaseException().Message = &quot;Invalid Odoo configuration: required settings are missing or empty.&quot;))]" DisplayName="Reject unexpected error" sap2010:WorkflowViewState.IdRef="If_37">
+                  <If.Then>
+                    <Sequence sap2010:WorkflowViewState.IdRef="Sequence_62">
+                      <Throw Exception="[New System.Exception(&quot;ASSERT FAILED | Blank OdooDb | Unexpected exception type: &quot; &amp; ex.GetBaseException().GetType().FullName, ex)]" sap2010:WorkflowViewState.IdRef="Throw_37" />
+                    </Sequence>
+                  </If.Then>
+                </If>
+                <Assign DisplayName="Set caught" sap2010:WorkflowViewState.IdRef="Assign_56">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:Boolean">[caught]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:Boolean">[True]</InArgument>
+                  </Assign.Value>
+                </Assign>
+              </Sequence>
+            </ActivityAction>
+          </Catch>
+        </TryCatch.Catches>
+      </TryCatch>
+      <If Condition="[Not (caught)]" DisplayName="Assert Blank OdooDb: expected exception was thrown" sap2010:WorkflowViewState.IdRef="If_38">
+        <If.Then>
+          <Sequence sap2010:WorkflowViewState.IdRef="Sequence_64">
+            <Throw Exception="[New System.Exception(&quot;ASSERT FAILED | Blank OdooDb: expected exception was thrown&quot;)]" sap2010:WorkflowViewState.IdRef="Throw_38" />
+          </Sequence>
+        </If.Then>
+      </If>
+      <ui:LogMessage DisplayName="Test evidence" sap2010:WorkflowViewState.IdRef="LogMessage_10" Level="Info" Message="[&quot;PASS | Blank OdooDb | Expected InvalidDataException&quot;]" />
+    </Sequence>
+    <Sequence DisplayName="Negative case 9 - Blank OdooUser" sap2010:WorkflowViewState.IdRef="Sequence_70">
+      <Assign DisplayName="Set caseCatalogue" sap2010:WorkflowViewState.IdRef="Assign_57">
+        <Assign.To>
+          <OutArgument x:TypeArguments="x:String">[caseCatalogue]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="x:String">[validPath]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <Assign DisplayName="Set caseLog" sap2010:WorkflowViewState.IdRef="Assign_58">
+        <Assign.To>
+          <OutArgument x:TypeArguments="x:String">[caseLog]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="x:String">[System.IO.Path.Combine(tempDir, "negative_9.log")]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <Assign DisplayName="Set caseConfig" sap2010:WorkflowViewState.IdRef="Assign_59">
+        <Assign.To>
+          <OutArgument x:TypeArguments="x:String">[caseConfig]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="x:String">[System.IO.Path.Combine(tempDir, "negative_9.json")]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <ui:AppendLine File="{x:Null}" DisplayName="Create synthetic configuration fixture" FileName="[caseConfig]" sap2010:WorkflowViewState.IdRef="AppendLine_8" Text="[&quot;{&quot;&quot;OdooUrl&quot;&quot;:&quot;&quot;http://localhost:8069&quot;&quot;,&quot;&quot;OdooDb&quot;&quot;:&quot;&quot;fixture_db&quot;&quot;,&quot;&quot;OdooUser&quot;&quot;:&quot;&quot;  &quot;&quot;,&quot;&quot;OdooPassword&quot;&quot;:&quot;&quot;fixture_value_not_a_secret&quot;&quot;}&quot;]" UseDefaultEncoding="False" />
+      <Assign DisplayName="Set caught" sap2010:WorkflowViewState.IdRef="Assign_60">
+        <Assign.To>
+          <OutArgument x:TypeArguments="x:Boolean">[caught]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="x:Boolean">[False]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <TryCatch DisplayName="Expect InvalidDataException" sap2010:WorkflowViewState.IdRef="TryCatch_9">
+        <TryCatch.Try>
+          <Sequence sap2010:WorkflowViewState.IdRef="Sequence_66">
+            <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Invoke actual Init_And_LoadData workflow" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_11" UnSafe="False" WorkflowFileName="Workflows\Init_And_LoadData.xaml">
+              <ui:InvokeWorkflowFile.Arguments>
+                <OutArgument x:TypeArguments="x:String" x:Key="out_RunId">[runId]</OutArgument>
+                <OutArgument x:TypeArguments="x:String" x:Key="out_LogPath">[actualLogPath]</OutArgument>
+                <OutArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="out_Config">[config]</OutArgument>
+                <OutArgument x:TypeArguments="sd:DataTable" x:Key="out_Results">[results]</OutArgument>
+                <OutArgument x:TypeArguments="sd:DataTable" x:Key="out_Catalogue">[catalogue]</OutArgument>
+                <InArgument x:TypeArguments="x:String" x:Key="in_InputPath">[caseCatalogue]</InArgument>
+                <InArgument x:TypeArguments="x:String" x:Key="in_ConfigPath">[caseConfig]</InArgument>
+                <InArgument x:TypeArguments="x:String" x:Key="in_LogPath">[caseLog]</InArgument>
+              </ui:InvokeWorkflowFile.Arguments>
+            </ui:InvokeWorkflowFile>
+          </Sequence>
+        </TryCatch.Try>
+        <TryCatch.Catches>
+          <Catch x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="Catch`1_9">
+            <ActivityAction x:TypeArguments="s:Exception">
+              <ActivityAction.Argument>
+                <DelegateInArgument x:TypeArguments="s:Exception" Name="ex" />
+              </ActivityAction.Argument>
+              <Sequence DisplayName="Assert expected exception" sap2010:WorkflowViewState.IdRef="Sequence_68">
+                <If Condition="[Not ((TypeOf ex Is System.IO.InvalidDataException AndAlso ex.Message = &quot;Invalid Odoo configuration: required settings are missing or empty.&quot;) OrElse (TypeOf ex.GetBaseException() Is System.IO.InvalidDataException AndAlso ex.GetBaseException().Message = &quot;Invalid Odoo configuration: required settings are missing or empty.&quot;))]" DisplayName="Reject unexpected error" sap2010:WorkflowViewState.IdRef="If_39">
+                  <If.Then>
+                    <Sequence sap2010:WorkflowViewState.IdRef="Sequence_67">
+                      <Throw Exception="[New System.Exception(&quot;ASSERT FAILED | Blank OdooUser | Unexpected exception type: &quot; &amp; ex.GetBaseException().GetType().FullName, ex)]" sap2010:WorkflowViewState.IdRef="Throw_39" />
+                    </Sequence>
+                  </If.Then>
+                </If>
+                <Assign DisplayName="Set caught" sap2010:WorkflowViewState.IdRef="Assign_61">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:Boolean">[caught]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:Boolean">[True]</InArgument>
+                  </Assign.Value>
+                </Assign>
+              </Sequence>
+            </ActivityAction>
+          </Catch>
+        </TryCatch.Catches>
+      </TryCatch>
+      <If Condition="[Not (caught)]" DisplayName="Assert Blank OdooUser: expected exception was thrown" sap2010:WorkflowViewState.IdRef="If_40">
+        <If.Then>
+          <Sequence sap2010:WorkflowViewState.IdRef="Sequence_69">
+            <Throw Exception="[New System.Exception(&quot;ASSERT FAILED | Blank OdooUser: expected exception was thrown&quot;)]" sap2010:WorkflowViewState.IdRef="Throw_40" />
+          </Sequence>
+        </If.Then>
+      </If>
+      <ui:LogMessage DisplayName="Test evidence" sap2010:WorkflowViewState.IdRef="LogMessage_11" Level="Info" Message="[&quot;PASS | Blank OdooUser | Expected InvalidDataException&quot;]" />
+    </Sequence>
+    <Sequence DisplayName="Negative case 10 - Blank OdooPassword" sap2010:WorkflowViewState.IdRef="Sequence_75">
+      <Assign DisplayName="Set caseCatalogue" sap2010:WorkflowViewState.IdRef="Assign_62">
+        <Assign.To>
+          <OutArgument x:TypeArguments="x:String">[caseCatalogue]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="x:String">[validPath]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <Assign DisplayName="Set caseLog" sap2010:WorkflowViewState.IdRef="Assign_63">
+        <Assign.To>
+          <OutArgument x:TypeArguments="x:String">[caseLog]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="x:String">[System.IO.Path.Combine(tempDir, "negative_10.log")]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <Assign DisplayName="Set caseConfig" sap2010:WorkflowViewState.IdRef="Assign_64">
+        <Assign.To>
+          <OutArgument x:TypeArguments="x:String">[caseConfig]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="x:String">[System.IO.Path.Combine(tempDir, "negative_10.json")]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <ui:AppendLine File="{x:Null}" DisplayName="Create synthetic configuration fixture" FileName="[caseConfig]" sap2010:WorkflowViewState.IdRef="AppendLine_9" Text="[&quot;{&quot;&quot;OdooUrl&quot;&quot;:&quot;&quot;http://localhost:8069&quot;&quot;,&quot;&quot;OdooDb&quot;&quot;:&quot;&quot;fixture_db&quot;&quot;,&quot;&quot;OdooUser&quot;&quot;:&quot;&quot;fixture_user&quot;&quot;,&quot;&quot;OdooPassword&quot;&quot;:&quot;&quot;  &quot;&quot;}&quot;]" UseDefaultEncoding="False" />
+      <Assign DisplayName="Set caught" sap2010:WorkflowViewState.IdRef="Assign_65">
+        <Assign.To>
+          <OutArgument x:TypeArguments="x:Boolean">[caught]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="x:Boolean">[False]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <TryCatch DisplayName="Expect InvalidDataException" sap2010:WorkflowViewState.IdRef="TryCatch_10">
+        <TryCatch.Try>
+          <Sequence sap2010:WorkflowViewState.IdRef="Sequence_71">
+            <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Invoke actual Init_And_LoadData workflow" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_12" UnSafe="False" WorkflowFileName="Workflows\Init_And_LoadData.xaml">
+              <ui:InvokeWorkflowFile.Arguments>
+                <OutArgument x:TypeArguments="x:String" x:Key="out_RunId">[runId]</OutArgument>
+                <OutArgument x:TypeArguments="x:String" x:Key="out_LogPath">[actualLogPath]</OutArgument>
+                <OutArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="out_Config">[config]</OutArgument>
+                <OutArgument x:TypeArguments="sd:DataTable" x:Key="out_Results">[results]</OutArgument>
+                <OutArgument x:TypeArguments="sd:DataTable" x:Key="out_Catalogue">[catalogue]</OutArgument>
+                <InArgument x:TypeArguments="x:String" x:Key="in_InputPath">[caseCatalogue]</InArgument>
+                <InArgument x:TypeArguments="x:String" x:Key="in_ConfigPath">[caseConfig]</InArgument>
+                <InArgument x:TypeArguments="x:String" x:Key="in_LogPath">[caseLog]</InArgument>
+              </ui:InvokeWorkflowFile.Arguments>
+            </ui:InvokeWorkflowFile>
+          </Sequence>
+        </TryCatch.Try>
+        <TryCatch.Catches>
+          <Catch x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="Catch`1_10">
+            <ActivityAction x:TypeArguments="s:Exception">
+              <ActivityAction.Argument>
+                <DelegateInArgument x:TypeArguments="s:Exception" Name="ex" />
+              </ActivityAction.Argument>
+              <Sequence DisplayName="Assert expected exception" sap2010:WorkflowViewState.IdRef="Sequence_73">
+                <If Condition="[Not ((TypeOf ex Is System.IO.InvalidDataException AndAlso ex.Message = &quot;Invalid Odoo configuration: required settings are missing or empty.&quot;) OrElse (TypeOf ex.GetBaseException() Is System.IO.InvalidDataException AndAlso ex.GetBaseException().Message = &quot;Invalid Odoo configuration: required settings are missing or empty.&quot;))]" DisplayName="Reject unexpected error" sap2010:WorkflowViewState.IdRef="If_41">
+                  <If.Then>
+                    <Sequence sap2010:WorkflowViewState.IdRef="Sequence_72">
+                      <Throw Exception="[New System.Exception(&quot;ASSERT FAILED | Blank OdooPassword | Unexpected exception type: &quot; &amp; ex.GetBaseException().GetType().FullName, ex)]" sap2010:WorkflowViewState.IdRef="Throw_41" />
+                    </Sequence>
+                  </If.Then>
+                </If>
+                <Assign DisplayName="Set caught" sap2010:WorkflowViewState.IdRef="Assign_66">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:Boolean">[caught]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:Boolean">[True]</InArgument>
+                  </Assign.Value>
+                </Assign>
+              </Sequence>
+            </ActivityAction>
+          </Catch>
+        </TryCatch.Catches>
+      </TryCatch>
+      <If Condition="[Not (caught)]" DisplayName="Assert Blank OdooPassword: expected exception was thrown" sap2010:WorkflowViewState.IdRef="If_42">
+        <If.Then>
+          <Sequence sap2010:WorkflowViewState.IdRef="Sequence_74">
+            <Throw Exception="[New System.Exception(&quot;ASSERT FAILED | Blank OdooPassword: expected exception was thrown&quot;)]" sap2010:WorkflowViewState.IdRef="Throw_42" />
+          </Sequence>
+        </If.Then>
+      </If>
+      <ui:LogMessage DisplayName="Test evidence" sap2010:WorkflowViewState.IdRef="LogMessage_12" Level="Info" Message="[&quot;PASS | Blank OdooPassword | Expected InvalidDataException&quot;]" />
+    </Sequence>
+    <Sequence DisplayName="Negative case 11 - Null JSON config" sap2010:WorkflowViewState.IdRef="Sequence_80">
+      <Assign DisplayName="Set caseCatalogue" sap2010:WorkflowViewState.IdRef="Assign_67">
+        <Assign.To>
+          <OutArgument x:TypeArguments="x:String">[caseCatalogue]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="x:String">[validPath]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <Assign DisplayName="Set caseLog" sap2010:WorkflowViewState.IdRef="Assign_68">
+        <Assign.To>
+          <OutArgument x:TypeArguments="x:String">[caseLog]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="x:String">[System.IO.Path.Combine(tempDir, "negative_11.log")]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <Assign DisplayName="Set caseConfig" sap2010:WorkflowViewState.IdRef="Assign_69">
+        <Assign.To>
+          <OutArgument x:TypeArguments="x:String">[caseConfig]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="x:String">[System.IO.Path.Combine(tempDir, "negative_11.json")]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <ui:AppendLine File="{x:Null}" DisplayName="Create synthetic configuration fixture" FileName="[caseConfig]" sap2010:WorkflowViewState.IdRef="AppendLine_10" Text="[&quot;null&quot;]" UseDefaultEncoding="False" />
+      <Assign DisplayName="Set caught" sap2010:WorkflowViewState.IdRef="Assign_70">
+        <Assign.To>
+          <OutArgument x:TypeArguments="x:Boolean">[caught]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="x:Boolean">[False]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <TryCatch DisplayName="Expect InvalidDataException" sap2010:WorkflowViewState.IdRef="TryCatch_11">
+        <TryCatch.Try>
+          <Sequence sap2010:WorkflowViewState.IdRef="Sequence_76">
+            <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Invoke actual Init_And_LoadData workflow" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_13" UnSafe="False" WorkflowFileName="Workflows\Init_And_LoadData.xaml">
+              <ui:InvokeWorkflowFile.Arguments>
+                <OutArgument x:TypeArguments="x:String" x:Key="out_RunId">[runId]</OutArgument>
+                <OutArgument x:TypeArguments="x:String" x:Key="out_LogPath">[actualLogPath]</OutArgument>
+                <OutArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="out_Config">[config]</OutArgument>
+                <OutArgument x:TypeArguments="sd:DataTable" x:Key="out_Results">[results]</OutArgument>
+                <OutArgument x:TypeArguments="sd:DataTable" x:Key="out_Catalogue">[catalogue]</OutArgument>
+                <InArgument x:TypeArguments="x:String" x:Key="in_InputPath">[caseCatalogue]</InArgument>
+                <InArgument x:TypeArguments="x:String" x:Key="in_ConfigPath">[caseConfig]</InArgument>
+                <InArgument x:TypeArguments="x:String" x:Key="in_LogPath">[caseLog]</InArgument>
+              </ui:InvokeWorkflowFile.Arguments>
+            </ui:InvokeWorkflowFile>
+          </Sequence>
+        </TryCatch.Try>
+        <TryCatch.Catches>
+          <Catch x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="Catch`1_11">
+            <ActivityAction x:TypeArguments="s:Exception">
+              <ActivityAction.Argument>
+                <DelegateInArgument x:TypeArguments="s:Exception" Name="ex" />
+              </ActivityAction.Argument>
+              <Sequence DisplayName="Assert expected exception" sap2010:WorkflowViewState.IdRef="Sequence_78">
+                <If Condition="[Not ((TypeOf ex Is System.IO.InvalidDataException AndAlso ex.Message = &quot;Invalid Odoo configuration: required settings are missing or empty.&quot;) OrElse (TypeOf ex.GetBaseException() Is System.IO.InvalidDataException AndAlso ex.GetBaseException().Message = &quot;Invalid Odoo configuration: required settings are missing or empty.&quot;))]" DisplayName="Reject unexpected error" sap2010:WorkflowViewState.IdRef="If_43">
+                  <If.Then>
+                    <Sequence sap2010:WorkflowViewState.IdRef="Sequence_77">
+                      <Throw Exception="[New System.Exception(&quot;ASSERT FAILED | Null JSON config | Unexpected exception type: &quot; &amp; ex.GetBaseException().GetType().FullName, ex)]" sap2010:WorkflowViewState.IdRef="Throw_43" />
+                    </Sequence>
+                  </If.Then>
+                </If>
+                <Assign DisplayName="Set caught" sap2010:WorkflowViewState.IdRef="Assign_71">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:Boolean">[caught]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:Boolean">[True]</InArgument>
+                  </Assign.Value>
+                </Assign>
+              </Sequence>
+            </ActivityAction>
+          </Catch>
+        </TryCatch.Catches>
+      </TryCatch>
+      <If Condition="[Not (caught)]" DisplayName="Assert Null JSON config: expected exception was thrown" sap2010:WorkflowViewState.IdRef="If_44">
+        <If.Then>
+          <Sequence sap2010:WorkflowViewState.IdRef="Sequence_79">
+            <Throw Exception="[New System.Exception(&quot;ASSERT FAILED | Null JSON config: expected exception was thrown&quot;)]" sap2010:WorkflowViewState.IdRef="Throw_44" />
+          </Sequence>
+        </If.Then>
+      </If>
+      <ui:LogMessage DisplayName="Test evidence" sap2010:WorkflowViewState.IdRef="LogMessage_13" Level="Info" Message="[&quot;PASS | Null JSON config | Expected InvalidDataException&quot;]" />
+    </Sequence>
+    <Sequence DisplayName="Negative case 12 - Malformed JSON" sap2010:WorkflowViewState.IdRef="Sequence_85">
+      <Assign DisplayName="Set caseCatalogue" sap2010:WorkflowViewState.IdRef="Assign_72">
+        <Assign.To>
+          <OutArgument x:TypeArguments="x:String">[caseCatalogue]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="x:String">[validPath]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <Assign DisplayName="Set caseLog" sap2010:WorkflowViewState.IdRef="Assign_73">
+        <Assign.To>
+          <OutArgument x:TypeArguments="x:String">[caseLog]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="x:String">[System.IO.Path.Combine(tempDir, "negative_12.log")]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <Assign DisplayName="Set caseConfig" sap2010:WorkflowViewState.IdRef="Assign_74">
+        <Assign.To>
+          <OutArgument x:TypeArguments="x:String">[caseConfig]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="x:String">[System.IO.Path.Combine(tempDir, "negative_12.json")]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <ui:AppendLine File="{x:Null}" DisplayName="Create synthetic configuration fixture" FileName="[caseConfig]" sap2010:WorkflowViewState.IdRef="AppendLine_11" Text="[&quot;{broken json&quot;]" UseDefaultEncoding="False" />
+      <Assign DisplayName="Set caught" sap2010:WorkflowViewState.IdRef="Assign_75">
+        <Assign.To>
+          <OutArgument x:TypeArguments="x:Boolean">[caught]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="x:Boolean">[False]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <TryCatch DisplayName="Expect JsonException" sap2010:WorkflowViewState.IdRef="TryCatch_12">
+        <TryCatch.Try>
+          <Sequence sap2010:WorkflowViewState.IdRef="Sequence_81">
+            <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Invoke actual Init_And_LoadData workflow" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_14" UnSafe="False" WorkflowFileName="Workflows\Init_And_LoadData.xaml">
+              <ui:InvokeWorkflowFile.Arguments>
+                <OutArgument x:TypeArguments="x:String" x:Key="out_RunId">[runId]</OutArgument>
+                <OutArgument x:TypeArguments="x:String" x:Key="out_LogPath">[actualLogPath]</OutArgument>
+                <OutArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="out_Config">[config]</OutArgument>
+                <OutArgument x:TypeArguments="sd:DataTable" x:Key="out_Results">[results]</OutArgument>
+                <OutArgument x:TypeArguments="sd:DataTable" x:Key="out_Catalogue">[catalogue]</OutArgument>
+                <InArgument x:TypeArguments="x:String" x:Key="in_InputPath">[caseCatalogue]</InArgument>
+                <InArgument x:TypeArguments="x:String" x:Key="in_ConfigPath">[caseConfig]</InArgument>
+                <InArgument x:TypeArguments="x:String" x:Key="in_LogPath">[caseLog]</InArgument>
+              </ui:InvokeWorkflowFile.Arguments>
+            </ui:InvokeWorkflowFile>
+          </Sequence>
+        </TryCatch.Try>
+        <TryCatch.Catches>
+          <Catch x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="Catch`1_12">
+            <ActivityAction x:TypeArguments="s:Exception">
+              <ActivityAction.Argument>
+                <DelegateInArgument x:TypeArguments="s:Exception" Name="ex" />
+              </ActivityAction.Argument>
+              <Sequence DisplayName="Assert expected exception" sap2010:WorkflowViewState.IdRef="Sequence_83">
+                <If Condition="[Not (TypeOf ex Is System.Text.Json.JsonException OrElse TypeOf ex.GetBaseException() Is System.Text.Json.JsonException OrElse TypeOf ex.InnerException Is System.Text.Json.JsonException)]" DisplayName="Reject unexpected error" sap2010:WorkflowViewState.IdRef="If_45">
+                  <If.Then>
+                    <Sequence sap2010:WorkflowViewState.IdRef="Sequence_82">
+                      <Throw Exception="[New System.Exception(&quot;ASSERT FAILED | Malformed JSON | Unexpected exception type: &quot; &amp; ex.GetBaseException().GetType().FullName, ex)]" sap2010:WorkflowViewState.IdRef="Throw_45" />
+                    </Sequence>
+                  </If.Then>
+                </If>
+                <Assign DisplayName="Set caught" sap2010:WorkflowViewState.IdRef="Assign_76">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:Boolean">[caught]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:Boolean">[True]</InArgument>
+                  </Assign.Value>
+                </Assign>
+              </Sequence>
+            </ActivityAction>
+          </Catch>
+        </TryCatch.Catches>
+      </TryCatch>
+      <If Condition="[Not (caught)]" DisplayName="Assert Malformed JSON: expected exception was thrown" sap2010:WorkflowViewState.IdRef="If_46">
+        <If.Then>
+          <Sequence sap2010:WorkflowViewState.IdRef="Sequence_84">
+            <Throw Exception="[New System.Exception(&quot;ASSERT FAILED | Malformed JSON: expected exception was thrown&quot;)]" sap2010:WorkflowViewState.IdRef="Throw_46" />
+          </Sequence>
+        </If.Then>
+      </If>
+      <ui:LogMessage DisplayName="Test evidence" sap2010:WorkflowViewState.IdRef="LogMessage_14" Level="Info" Message="[&quot;PASS | Malformed JSON | Expected JsonException&quot;]" />
+    </Sequence>
+    <Sequence DisplayName="Negative case 13 - Missing config file" sap2010:WorkflowViewState.IdRef="Sequence_90">
+      <Assign DisplayName="Set caseCatalogue" sap2010:WorkflowViewState.IdRef="Assign_77">
+        <Assign.To>
+          <OutArgument x:TypeArguments="x:String">[caseCatalogue]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="x:String">[validPath]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <Assign DisplayName="Set caseLog" sap2010:WorkflowViewState.IdRef="Assign_78">
+        <Assign.To>
+          <OutArgument x:TypeArguments="x:String">[caseLog]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="x:String">[System.IO.Path.Combine(tempDir, "negative_13.log")]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <Assign DisplayName="Set caseConfig" sap2010:WorkflowViewState.IdRef="Assign_79">
+        <Assign.To>
+          <OutArgument x:TypeArguments="x:String">[caseConfig]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="x:String">[System.IO.Path.Combine(tempDir, "negative_13.json")]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <Assign DisplayName="Set caught" sap2010:WorkflowViewState.IdRef="Assign_80">
+        <Assign.To>
+          <OutArgument x:TypeArguments="x:Boolean">[caught]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="x:Boolean">[False]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <TryCatch DisplayName="Expect FileNotFoundException" sap2010:WorkflowViewState.IdRef="TryCatch_13">
+        <TryCatch.Try>
+          <Sequence sap2010:WorkflowViewState.IdRef="Sequence_86">
+            <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Invoke actual Init_And_LoadData workflow" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_15" UnSafe="False" WorkflowFileName="Workflows\Init_And_LoadData.xaml">
+              <ui:InvokeWorkflowFile.Arguments>
+                <OutArgument x:TypeArguments="x:String" x:Key="out_RunId">[runId]</OutArgument>
+                <OutArgument x:TypeArguments="x:String" x:Key="out_LogPath">[actualLogPath]</OutArgument>
+                <OutArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="out_Config">[config]</OutArgument>
+                <OutArgument x:TypeArguments="sd:DataTable" x:Key="out_Results">[results]</OutArgument>
+                <OutArgument x:TypeArguments="sd:DataTable" x:Key="out_Catalogue">[catalogue]</OutArgument>
+                <InArgument x:TypeArguments="x:String" x:Key="in_InputPath">[caseCatalogue]</InArgument>
+                <InArgument x:TypeArguments="x:String" x:Key="in_ConfigPath">[caseConfig]</InArgument>
+                <InArgument x:TypeArguments="x:String" x:Key="in_LogPath">[caseLog]</InArgument>
+              </ui:InvokeWorkflowFile.Arguments>
+            </ui:InvokeWorkflowFile>
+          </Sequence>
+        </TryCatch.Try>
+        <TryCatch.Catches>
+          <Catch x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="Catch`1_13">
+            <ActivityAction x:TypeArguments="s:Exception">
+              <ActivityAction.Argument>
+                <DelegateInArgument x:TypeArguments="s:Exception" Name="ex" />
+              </ActivityAction.Argument>
+              <Sequence DisplayName="Assert expected exception" sap2010:WorkflowViewState.IdRef="Sequence_88">
+                <If Condition="[Not (TypeOf ex Is System.IO.FileNotFoundException OrElse TypeOf ex.GetBaseException() Is System.IO.FileNotFoundException OrElse TypeOf ex.InnerException Is System.IO.FileNotFoundException)]" DisplayName="Reject unexpected error" sap2010:WorkflowViewState.IdRef="If_47">
+                  <If.Then>
+                    <Sequence sap2010:WorkflowViewState.IdRef="Sequence_87">
+                      <Throw Exception="[New System.Exception(&quot;ASSERT FAILED | Missing config file | Unexpected exception type: &quot; &amp; ex.GetBaseException().GetType().FullName, ex)]" sap2010:WorkflowViewState.IdRef="Throw_47" />
+                    </Sequence>
+                  </If.Then>
+                </If>
+                <Assign DisplayName="Set caught" sap2010:WorkflowViewState.IdRef="Assign_81">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:Boolean">[caught]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:Boolean">[True]</InArgument>
+                  </Assign.Value>
+                </Assign>
+              </Sequence>
+            </ActivityAction>
+          </Catch>
+        </TryCatch.Catches>
+      </TryCatch>
+      <If Condition="[Not (caught)]" DisplayName="Assert Missing config file: expected exception was thrown" sap2010:WorkflowViewState.IdRef="If_48">
+        <If.Then>
+          <Sequence sap2010:WorkflowViewState.IdRef="Sequence_89">
+            <Throw Exception="[New System.Exception(&quot;ASSERT FAILED | Missing config file: expected exception was thrown&quot;)]" sap2010:WorkflowViewState.IdRef="Throw_48" />
+          </Sequence>
+        </If.Then>
+      </If>
+      <ui:LogMessage DisplayName="Test evidence" sap2010:WorkflowViewState.IdRef="LogMessage_15" Level="Info" Message="[&quot;PASS | Missing config file | Expected FileNotFoundException&quot;]" />
+    </Sequence>
+    <ui:LogMessage DisplayName="Test evidence" sap2010:WorkflowViewState.IdRef="LogMessage_16" Level="Info" Message="[&quot;TEST PASSED | 2 positive initialization runs and 13 negative cases verified.&quot;]" />
+    <ui:LogMessage DisplayName="Test evidence" sap2010:WorkflowViewState.IdRef="LogMessage_17" Level="Info" Message="[&quot;Isolated fixtures and logs: &quot; &amp; tempDir]" />
+  </Sequence>
+</Activity>
